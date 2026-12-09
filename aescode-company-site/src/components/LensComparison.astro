@@ -1,0 +1,236 @@
+---
+const lensSources = '/assets/home/lens-768.webp 768w, /assets/home/lens.webp 1670w';
+const lensSizes = '(min-width: 768px) min(50vw, 850px), calc(100vw - 2.5rem)';
+---
+
+<figure class="lens" aria-labelledby="lens-title" data-lens>
+  <h3 id="lens-title">What changed?</h3>
+  <div class="plate">
+    <img
+      class="observation"
+      src="/assets/home/lens.webp"
+      srcset={lensSources}
+      sizes={lensSizes}
+      width="1670"
+      height="942"
+      loading="lazy"
+      decoding="async"
+      alt="An engraved graphite lens with an offset teal impression in the later observation."
+    />
+    <img
+      class="baseline"
+      src="/assets/home/lens.webp"
+      srcset={lensSources}
+      sizes={lensSizes}
+      width="1670"
+      height="942"
+      loading="lazy"
+      decoding="async"
+      alt=""
+      hidden
+    />
+    <span class="guide" aria-hidden="true" hidden></span>
+    <input
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      dir="rtl"
+      aria-label="Later observation reveal"
+      aria-describedby="lens-caption"
+      aria-valuetext="50% of later observation revealed"
+      hidden
+    />
+  </div>
+  <div class="endpoints" hidden>
+    <button type="button" data-reveal="0">Local baseline</button>
+    <button type="button" data-reveal="100">Later observation</button>
+  </div>
+  <figcaption id="lens-caption">
+    Illustrative example. A later check may show a change worth investigating.
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lens]').forEach((lens) => {
+    const range = lens.querySelector<HTMLInputElement>('input');
+    if (!range) return;
+
+    const buttons = lens.querySelectorAll<HTMLButtonElement>('[data-reveal]');
+
+    const updateReveal = () => {
+      const value = range.valueAsNumber;
+      lens.style.setProperty('--divider', `${100 - value}%`);
+      const endpoint = lens.querySelector(`[data-reveal="${value}"]`);
+      range.setAttribute('aria-valuetext', endpoint?.textContent?.trim() ?? `${value}% of later observation revealed`);
+    };
+
+    range.addEventListener('input', updateReveal);
+    range.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      // The reveal grows to the left. Match the visible direction in every browser.
+      event.preventDefault();
+      if (event.key === 'ArrowLeft') range.stepUp();
+      else range.stepDown();
+      updateReveal();
+    });
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        range.value = button.dataset.reveal ?? range.value;
+        updateReveal();
+      });
+    });
+    updateReveal();
+    lens.querySelectorAll<HTMLElement>('[hidden]').forEach((element) => {
+      element.hidden = false;
+    });
+  });
+</script>
+
+<style>
+  .lens {
+    --divider: 50%;
+    --target-width: 44px;
+    --thumb-grip:
+      linear-gradient(var(--color-ink), var(--color-ink)) calc(50% - 2px) center / 1px 8px no-repeat,
+      linear-gradient(var(--color-ink), var(--color-ink)) calc(50% + 2px) center / 1px 8px no-repeat;
+    --thumb: radial-gradient(circle, #fffdf8 0 16px, #13161b 16px 17px, transparent 18px);
+    --thumb-focus: radial-gradient(circle, #fffdf8 0 16px, #13161b 16px 17px, #fffdf8 17px 18px, var(--color-teal) 18px 20px, transparent 21px);
+    margin: 0;
+    min-width: 0;
+  }
+
+  h3 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .plate {
+    position: relative;
+    margin-inline: 6px;
+    background: #f4f0e8;
+    touch-action: pan-y;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .baseline {
+    position: absolute;
+    inset: 0;
+    filter: grayscale(1);
+    clip-path: inset(0 calc(100% - var(--divider)) 0 0);
+  }
+
+  .guide {
+    position: absolute;
+    inset-block: 0;
+    left: clamp(0px, var(--divider), calc(100% - 1px));
+    width: 1px;
+    background: var(--color-ink);
+    pointer-events: none;
+  }
+
+  input {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--target-width) / -2);
+    width: calc(100% + var(--target-width));
+    height: var(--target-width);
+    margin: 0;
+    padding: 0;
+    transform: translateY(-50%);
+    appearance: none;
+    background: transparent;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+
+  /* Separate browser selectors so an unsupported thumb selector cannot drop both rules. */
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--target-width);
+    height: var(--target-width);
+    border-radius: 50%;
+    background: var(--thumb-grip), var(--thumb);
+  }
+
+  input::-moz-range-thumb {
+    width: var(--target-width);
+    height: var(--target-width);
+    border: 0;
+    border-radius: 50%;
+    background: var(--thumb-grip), var(--thumb);
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+
+  input:focus-visible::-webkit-slider-thumb {
+    background: var(--thumb-grip), var(--thumb-focus);
+  }
+
+  input:focus-visible::-moz-range-thumb {
+    background: var(--thumb-grip), var(--thumb-focus);
+  }
+
+  @media (forced-colors: active) {
+    input {
+      appearance: auto;
+    }
+
+    input:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: -5px;
+    }
+  }
+
+  .endpoints {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    margin-block-start: 0.25rem;
+  }
+
+  button {
+    min-height: 44px;
+    padding-inline: 0.375rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  button:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  button:active {
+    background: #e5eeec;
+  }
+
+  figcaption {
+    margin: 0.25rem 0.375rem 0;
+    color: var(--color-secondary-text);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  [hidden] {
+    display: none;
+  }
+</style>

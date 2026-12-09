@@ -1,0 +1,123 @@
+{
+  "product": {
+    "title": "Planned monitoring product — AesCode",
+    "heading": "Monitor the models your hospital uses",
+    "definition": "AesCode Core is a planned read-only system for assessing clinical AI at a hospital and following its performance over time.",
+    "stage": "The specification covers local assessment and continuous monitoring. Implementation and deployment are still ahead.",
+    "sections": [
+      {
+        "label": "Before purchase",
+        "blocks": [
+          {
+            "text": "The hospital would choose one tool, version, patient group and intended use. A reviewer would compare its outputs with an agreed clinical reference and document which cases had usable outcomes. The committee would receive the findings, uncertainty and outstanding questions for its purchasing decision."
+          }
+        ]
+      },
+      {
+        "label": "After adoption",
+        "blocks": [
+          {
+            "text": "The planned system would follow each monitored tool and version. It would check for changes in outputs, performance across groups and processing delays. Each report would show the period covered, when data last arrived and which outcomes were still missing. A shift in scores would prompt investigation. Establishing its cause would require further evidence."
+          }
+        ]
+      },
+      {
+        "label": "When a change needs investigation",
+        "blocks": [
+          {
+            "text": "A designated owner would receive and acknowledge a notification. AesCode staff would work alongside the hospital’s clinical and IT teams to investigate. Clinical leaders would review performance, IT would review feed health, and governance staff would receive a signed record of the finding and follow-up. The hospital would decide what action to take."
+          }
+        ]
+      },
+      {
+        "label": "What comes first",
+        "blocks": [
+          {
+            "text": "The proposed first assessment uses an approved batch of past records. Automated feeds, continuous checks and recurring signed reports belong to later stages. The design leaves care decisions and changes to clinical systems with the hospital."
+          }
+        ]
+      }
+    ]
+  },
+  "for-hospitals": {
+    "title": "For hospital teams — AesCode",
+    "heading": "What would you need to know about an AI tool at your hospital?",
+    "definition": "A clinical lead, IT owner and procurement committee may each need different evidence about the same tool.",
+    "stage": "AesCode is defining the first assessment. The first hospital, specialty and vendor tool are still open.",
+    "sections": [
+      {
+        "label": "Begin with one decision",
+        "blocks": [
+          {
+            "text": "For a tool under consideration, name the decision your committee faces, the version being considered and the patients it is intended to serve. For a tool already in use, describe the change your team would want to investigate."
+          }
+        ]
+      },
+      {
+        "label": "What a scoped assessment would cover",
+        "blocks": [
+          {
+            "bullets": [
+              "The clinical lead would agree on a reference and how to interpret missing or delayed outcomes.",
+              "The data owner would define permitted access, available fields, storage location and the period covered.",
+              "The committee would receive a short report setting out findings, limitations and a question for its next review."
+            ]
+          }
+        ]
+      },
+      {
+        "label": "What to bring to a first conversation",
+        "blocks": [
+          {
+            "text": "A short description of the tool, intended use and decision is enough. Keep patient information and clinical records within your institution."
+          }
+        ]
+      }
+    ]
+  },
+  "for-investors": {
+    "title": "For investors — AesCode",
+    "heading": "The company behind AesCode Core",
+    "definition": "AesCode’s commercial thesis is that hospitals may pay for local evidence before buying a clinical AI tool and for ongoing help investigating changes after adoption.",
+    "stage": "The founder has defined the product scope. Core is unbuilt, and a first pilot has yet to be secured.",
+    "sections": [
+      {
+        "label": "Proposed business model",
+        "blocks": [
+          {
+            "text": "An initial fee would cover assessment and setup. Recurring fees would cover monitoring and investigation support. Pricing, buyer, contract terms and delivery costs remain open."
+          }
+        ]
+      },
+      {
+        "label": "What exists today",
+        "blocks": [
+          {
+            "text": "Nikhil Gour has set the direction for local assessment, read-only monitoring and hands-on delivery alongside hospital teams. Current work centres on product specification and recruitment preparation. AesCode Labs runs the education and event work."
+          }
+        ]
+      },
+      {
+        "label": "What would establish progress?",
+        "blocks": [
+          {
+            "steps": [
+              "Select a hospital, decision owner, clinical question and tool version.",
+              "Agree on permissions, a clinical reference, staffing and a budget.",
+              "Complete a first assessment and document how the hospital uses the findings.",
+              "Establish whether repeated reviews help the hospital and what it costs to deliver them."
+            ]
+          }
+        ]
+      },
+      {
+        "label": "How to evaluate the thesis",
+        "blocks": [
+          {
+            "text": "The model depends on access to suitable local outcomes, hospital willingness to pay and the cost of qualified clinical review. Labs activity gives the company experience convening people around clinical AI. Commercial demand will need its own evidence from hospital decisions."
+          }
+        ]
+      }
+    ]
+  }
+}

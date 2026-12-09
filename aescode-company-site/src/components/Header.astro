@@ -1,0 +1,178 @@
+---
+import {
+  brandWordmark,
+  otherProperties,
+} from '../lib/site-links';
+
+const { currentPath } = Astro.props;
+---
+
+<header class="masthead" data-masthead>
+  <div class="masthead-inner">
+    <a class="brand" href="/" aria-label="AesCode home">
+      <img src={brandWordmark} alt="" width="800" height="123" />
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      hidden
+    >
+      Menu
+    </button>
+    <nav class="nav" id="primary-navigation" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="/product" aria-current={currentPath === '/product' ? 'page' : undefined}>Product</a></li>
+        {otherProperties.map(({ label, href }) => (
+          <li><a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a></li>
+        ))}
+        <li><a class="contact" href="/contact" aria-current={currentPath === '/contact' ? 'page' : undefined}>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .masthead {
+    background: var(--color-hero-paper, var(--color-paper));
+  }
+
+  .masthead-inner {
+    width: min(100%, 1800px);
+    min-height: clamp(88px, 8.98vw, 150px);
+    margin-inline: auto;
+    padding-inline: clamp(20px, 3.2vw, 54px) clamp(20px, 2.65vw, 44px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 44px;
+    width: clamp(154px, 18.1vw, 302px);
+  }
+
+  .brand img {
+    width: 100%;
+    height: auto;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3.2vw, 54px);
+    color: var(--color-ink);
+    font-size: clamp(17px, 1.72vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    list-style: none;
+  }
+
+  .nav-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .nav-list a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: .24em;
+  }
+
+  .nav-list a:hover {
+    color: var(--color-teal-editorial);
+  }
+
+  .contact,
+  .menu-toggle {
+    border: 2px solid var(--color-ink);
+    border-radius: 12px;
+    padding-inline: clamp(15px, 1.85vw, 31px);
+  }
+
+  .nav-list .contact {
+    min-height: clamp(44px, 3.47vw, 58px);
+  }
+
+  .contact:active,
+  .menu-toggle:active {
+    background: var(--color-paper-secondary);
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .masthead-inner {
+      min-height: 72px;
+      flex-wrap: wrap;
+      gap: 0 14px;
+    }
+
+    .masthead[data-enhanced] .menu-toggle {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .nav {
+      width: 100%;
+      border-top: 1px solid var(--color-divider);
+      padding-block: 6px 16px;
+    }
+
+    .menu-toggle[aria-expanded='false']:not([hidden]) + .nav {
+      display: none;
+    }
+
+    .nav-list {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      letter-spacing: normal;
+    }
+
+    .contact {
+      margin-top: 4px;
+      border-radius: 8px;
+    }
+  }
+</style>
+
+<script>
+  const masthead = document.querySelector<HTMLElement>('[data-masthead]');
+  const menu = masthead?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = masthead?.querySelector<HTMLElement>('.nav');
+
+  if (masthead && menu && nav) {
+    menu.hidden = false;
+    masthead.dataset.enhanced = '';
+
+    menu.addEventListener('click', () => {
+      const isOpen = menu.getAttribute('aria-expanded') === 'true';
+      menu.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.offsetParent && menu.getAttribute('aria-expanded') === 'true') {
+        menu.setAttribute('aria-expanded', 'false');
+        menu.focus();
+      }
+    });
+
+    nav.addEventListener('click', (event) => {
+      const link = event.target instanceof Element ? event.target.closest('a') : null;
+      if (link && menu.getAttribute('aria-expanded') === 'true') {
+        menu.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>

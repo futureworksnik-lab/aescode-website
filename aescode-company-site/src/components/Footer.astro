@@ -1,0 +1,115 @@
+---
+import { brandWordmark, localLinks, otherProperties } from '../lib/site-links';
+
+const { currentPath } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-content">
+      <a class="brand" href="/" aria-label="AesCode home">
+        <img src={brandWordmark} alt="" width="800" height="123" loading="lazy" />
+      </a>
+      <nav class="footer-nav" aria-label="Company navigation">
+        <p>Company</p>
+        <ul>
+          {localLinks.map(({ label, href }) => <li><a href={href} aria-current={currentPath === href ? "page" : undefined}>{label}</a></li>)}
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="AesCode websites">
+        <p>AesCode websites</p>
+        <ul>
+          <li><a href="/" aria-current={currentPath === "/" ? "page" : "location"}>Company</a></li>
+          {otherProperties.map(({ label, href }) => (
+            <li><a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+    <small class="copyright">© {year} AesCode</small>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .footer-inner {
+    width: min(100%, 1800px);
+    margin-inline: auto;
+    padding: clamp(30px, 4.2vw, 64px) clamp(20px, 3.2vw, 54px) 24px;
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 160px) minmax(0, 180px);
+    align-items: start;
+    gap: 20px clamp(20px, 4vw, 64px);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    width: min(100%, 188px);
+  }
+
+  .brand img {
+    width: 100%;
+    height: auto;
+  }
+
+  .footer-nav {
+    font-size: 15px;
+  }
+
+  .footer-nav p {
+    margin-bottom: 4px;
+    color: var(--color-ink);
+    font-weight: 650;
+  }
+
+  .footer-nav ul {
+    list-style: none;
+  }
+
+  .footer-nav a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .footer-nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .footer-nav a:hover {
+    color: var(--color-teal-editorial);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .copyright {
+    color: var(--color-secondary-text);
+  }
+
+  .copyright {
+    display: block;
+    margin-top: 28px;
+    font-size: .875rem;
+  }
+
+  @media (max-width: 640px) {
+    .footer-content {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .brand {
+      grid-column: 1 / -1;
+      width: min(100%, 154px);
+    }
+  }
+</style>

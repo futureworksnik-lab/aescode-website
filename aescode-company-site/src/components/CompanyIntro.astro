@@ -1,0 +1,104 @@
+---
+interface Props {
+  heading: string;
+  accent?: string;
+  compact?: boolean;
+}
+
+const { heading, accent, compact = false } = Astro.props;
+const lead = accent && heading.endsWith(accent) ? heading.slice(0, -accent.length) : heading;
+---
+
+<section class:list={['company-intro', { compact }]} aria-labelledby="page-title">
+  <div class="site-shell">
+    <img class="signature" src="/assets/brand/aescode-braille.png" width="1409" height="211" alt="AesCode Braille signature" />
+    <div class="intro-grid">
+      <h1 id="page-title">{lead}{accent && <strong>{accent}</strong>}</h1>
+      <div class="intro-copy"><slot /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .company-intro {
+    padding-block: clamp(3.25rem, 6.5vw, 7rem) clamp(3rem, 6.5vw, 7rem);
+    background: var(--color-hero-paper);
+  }
+
+  .company-intro.compact {
+    padding-block: clamp(2.75rem, 5.5vw, 5.5rem) clamp(2.5rem, 5.25vw, 5.25rem);
+  }
+
+  .signature {
+    width: clamp(7.5rem, 12vw, 12rem);
+    height: auto;
+    margin-bottom: clamp(1.75rem, 5vw, 4.5rem);
+  }
+
+  .intro-grid {
+    display: grid;
+    gap: clamp(1.25rem, 4.25vw, 5rem);
+    align-items: end;
+  }
+
+  h1 {
+    max-width: 15ch;
+    color: var(--color-ink);
+    font-size: clamp(2.5rem, 5.3vw, 5.5rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.01;
+    text-wrap: balance;
+  }
+
+  strong {
+    color: var(--color-teal);
+    font-weight: 700;
+  }
+
+  .intro-copy {
+    max-width: 39ch;
+  }
+
+  .intro-copy :global(.definition) {
+    font-size: clamp(1.125rem, 1.65vw, 1.5rem);
+    line-height: 1.35;
+  }
+
+  .intro-copy :global(.stage) {
+    color: var(--color-secondary-text);
+    margin-top: 0.75rem;
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.5;
+  }
+
+  .intro-copy :global(.intro-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .intro-copy :global(.intro-actions a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (min-width: 54rem) {
+    .intro-grid {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: end;
+    }
+
+    h1 {
+      text-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 360px) {
+    h1 {
+      font-size: 2.25rem;
+    }
+  }
+</style>

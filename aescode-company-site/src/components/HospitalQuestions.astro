@@ -1,0 +1,176 @@
+---
+const questions = [
+  {
+    prompt: 'What if our equipment changes?',
+    answer: 'New equipment could change the inputs. Compare results before and after where outcomes are available.',
+  },
+  {
+    prompt: 'Does the evidence reflect our patients?',
+    answer: 'Studies may include different patients. A local review would check performance for the intended group.',
+    annotated: true,
+  },
+  {
+    prompt: 'What should we check after a software update?',
+    answer: 'Record the version and compare it with the local baseline. Investigate changes using available outcomes.',
+  },
+];
+---
+
+<section id="hospital-questions" class="hospital" aria-labelledby="hospital-heading">
+  <div class="site-shell hospital-grid">
+    <h2 id="hospital-heading">What would your hospital need to know?</h2>
+    <div class="questions">
+      {questions.map(({ prompt, answer, annotated }) => (
+        <details>
+          <summary>
+            <span>{prompt}</span>
+            <span class="indicator" aria-hidden="true"></span>
+          </summary>
+          <div class:list={['answer', { annotated }]}>
+            <p>{answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hospital {
+    padding-block: clamp(3.5rem, 8vw, 7.5rem);
+    border-block-start: 1px solid var(--color-divider);
+  }
+
+  .hospital-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  h2 {
+    max-width: 16ch;
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    font-weight: 650;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
+
+  .questions {
+    border-block-start: 1px solid var(--color-divider);
+  }
+
+  details {
+    position: relative;
+    border-block-end: 1px solid var(--color-divider);
+  }
+
+  details[open]::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 2px;
+    background: var(--color-teal);
+    content: '';
+    pointer-events: none;
+  }
+
+  summary {
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0.75rem 0.9rem 1rem;
+    list-style: none;
+    font-size: clamp(1rem, 1.65vw, 1.15rem);
+    font-weight: 650;
+    line-height: 1.35;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    color: var(--color-teal-editorial);
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: -2px;
+  }
+
+  .indicator {
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: var(--color-teal);
+  }
+
+  .indicator::before,
+  .indicator::after {
+    position: absolute;
+    inset: calc(50% - 1px) 0;
+    height: 2px;
+    background: currentColor;
+    content: '';
+  }
+
+  .indicator::after {
+    transform: rotate(90deg);
+  }
+
+  details[open] .indicator::after {
+    display: none;
+  }
+
+  .answer {
+    padding: 0 2.5rem 1.25rem 1rem;
+    color: var(--color-secondary-text);
+    line-height: 1.55;
+  }
+
+  .answer p {
+    position: relative;
+    margin: 0;
+  }
+
+  .annotated p {
+    padding-inline-start: 1.15rem;
+  }
+
+  .annotated p::before {
+    position: absolute;
+    inset-block-start: 0.12em;
+    inset-inline-start: 0;
+    width: 0.75rem;
+    height: 2.15rem;
+    background: url('/assets/home/bracket.webp') center / contain no-repeat;
+    content: '';
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] .answer {
+      animation: answer-reveal 130ms ease-out both;
+    }
+  }
+
+  @keyframes answer-reveal {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 47.99rem) {
+    .hospital-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .answer {
+      padding-inline-end: 0.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CompanyIntro from '../components/CompanyIntro.astro';
+import content from '../content/company.json';
+import { enquiry } from '../lib/site-links';
+import sampleReport from '../assets/sample-verification-report.pdf?url';
+
+type Slug = keyof typeof content;
+export function getStaticPaths() {
+  return Object.entries(content).map(([slug, copy]) => ({
+    params: { company: slug },
+    props: { copy },
+  }));
+}
+
+const slug = Astro.params.company as Slug;
+const { copy } = Astro.props;
+const path = '/' + slug;
+const hospital = enquiry('hospital', slug === 'product' ? 'Discuss the planned product' : 'Discuss a hospital question');
+const investor = enquiry('investor', 'Ask a diligence question');
+const presentation = {
+  product: {
+    accent: 'your hospital uses',
+    intro: { href: '/for-hospitals', label: 'Consider a hospital use case' },
+    end: [hospital],
+  },
+  'for-hospitals': {
+    accent: 'at your hospital?',
+    intro: hospital,
+    end: [{ href: '/contact#hospital', label: 'Contact AesCode' }, { href: '/product', label: 'See the planned monitoring workflow' }],
+  },
+  'for-investors': {
+    accent: 'AesCode Core',
+    intro: investor,
+    end: [{ href: '/product', label: 'Read the product scope' }, enquiry('investor', 'Contact AesCode about diligence')],
+  },
+}[slug];
+---
+
+<BaseLayout title={copy.title} description={copy.definition} currentPath={path}>
+  <CompanyIntro heading={copy.heading} accent={presentation.accent}>
+    <p class="definition">{copy.definition}</p>
+    <p class="stage">{copy.stage}</p>
+    <div class="intro-actions">
+      <a class="text-link" href={presentation.intro.href}>{presentation.intro.label}</a>
+    </div>
+  </CompanyIntro>
+
+  <div class="article-rows">
+    {copy.sections.map((section, index) => (
+      <section class="article-row" aria-labelledby={`section-${index + 1}`}>
+        <div class="site-shell row-grid">
+          <h2 id={`section-${index + 1}`}>{section.label}</h2>
+          <div class="row-body">
+            {section.blocks.map(block =>
+              'text' in block ? <p>{block.text}</p>
+              : 'bullets' in block ? (
+                <ul class="role-list" role="list">{block.bullets.map(item => <li>{item}</li>)}</ul>
+              ) : (
+                <ol class="milestones">{block.steps.map(item => <li>{item}</li>)}</ol>
+              )
+            )}
+            {slug === 'product' && index === 0 && (
+              <div class="report-note">
+                <img src="/assets/home/bracket.webp" alt="" width="14" height="35" />
+                <a class="text-link" href={sampleReport}>View an illustrative verification report (PDF)</a>
+              </div>
+            )}
+            {index === copy.sections.length - 1 && (
+              <div class="next-links">
+                {presentation.end.map(({ href, label }) => (
+                  <a class="text-link" href={href}>{label}</a>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .article-rows {
+    padding-bottom: clamp(1.75rem, 4vw, 4rem);
+  }
+
+  .article-row {
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .row-grid {
+    display: grid;
+    gap: clamp(0.8rem, 4vw, 4.5rem);
+    align-items: baseline;
+    padding-block: clamp(2.5rem, 4.6vw, 4.75rem);
+  }
+
+  .row-grid h2 {
+    max-width: 16ch;
+    font-size: clamp(1.75rem, 3.4vw, 3.1rem);
+    line-height: 1.08;
+  }
+
+  .row-body {
+    max-width: 62ch;
+    font-size: clamp(1.0625rem, 1.38vw, 1.3125rem);
+    line-height: 1.52;
+  }
+
+  .row-body p + p {
+    margin-top: 0.9rem;
+  }
+
+  .role-list li + li,
+  .milestones li + li {
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .role-list li,
+  .milestones li {
+    padding-block: 0.65rem;
+  }
+
+  .role-list li:first-child,
+  .milestones li:first-child {
+    padding-top: 0;
+  }
+
+  .milestones {
+    margin-inline-start: 1.45em;
+    list-style: decimal;
+  }
+
+  .milestones li {
+    padding-inline-start: 0.35em;
+  }
+
+  .milestones li::marker {
+    color: var(--color-teal-editorial);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .report-note {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1rem;
+    color: var(--color-teal-editorial);
+    font-size: 0.95rem;
+  }
+
+  .report-note img {
+    width: 0.625rem;
+    height: 1.6rem;
+    object-fit: contain;
+    flex: none;
+  }
+
+  .next-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.4rem;
+    margin-top: 1.2rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  :is(.report-note, .next-links) a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  @media (min-width: 48rem) {
+    .row-grid {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    }
+  }
+</style>

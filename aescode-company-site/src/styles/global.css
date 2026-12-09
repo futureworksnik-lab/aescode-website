@@ -1,0 +1,93 @@
+@import "tailwindcss" source("../");
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/assets/fonts/instrument-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --color-ink: #13161b;
+    --color-teal: #087f8c;
+    --color-teal-editorial: #056d80;
+    --color-teal-evidence: #057086;
+    --color-teal-hover: #066776;
+    --color-paper: #fafaf8;
+    --color-hero-paper: #f7f6f5;
+    --color-paper-secondary: #f6f7f4;
+    --color-secondary-text: #505a5e;
+    --color-control-boundary: #688185;
+    --color-divider: #d4dedc;
+    --color-divider-pale: #dcebeb;
+    --site-gutter: clamp(1.25rem, 4.18vw, 4.5rem);
+    --section-space: clamp(3.25rem, 7.7vw, 7.75rem);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    min-width: 0;
+    min-height: 100vh;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  :is(a, button, input, summary):focus-visible {
+    outline: 2px solid var(--color-teal-editorial);
+    outline-offset: 3px;
+  }
+
+  [id] {
+    scroll-margin-block-start: 1.25rem;
+  }
+
+  main section h2 {
+    font-size: clamp(1.85rem, 4.2vw, 3.65rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.05em;
+  }
+}
+
+.site-shell {
+  width: min(100%, calc(80rem + 2 * var(--site-gutter)));
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+
+.section-intro {
+  max-width: 51ch;
+  margin-top: 1rem;
+  color: var(--color-secondary-text);
+  font-size: clamp(1rem, 1.55vw, 1.25rem);
+}
+
+.text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.24em;
+}
+
+.text-link:hover {
+  color: var(--color-teal-editorial);
+  text-decoration-thickness: 0.13em;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  inset: 0.75rem auto auto 0.75rem;
+  padding: 0.6rem 0.9rem;
+  transform: translateY(calc(-100% - 1rem));
+  background: var(--color-ink);
+  color: white;
+}
+
+.skip-link:focus {
+  transform: none;
+}

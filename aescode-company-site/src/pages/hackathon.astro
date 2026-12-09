@@ -1,0 +1,278 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { hackathonPath } from '../lib/site-links';
+import { event } from '../content/hackathon/event';
+import { organizerEmail, partnerEmail, registration } from '../content/hackathon/registration';
+
+const title = `${event.name} | ${event.month} MedTech Hackathon`;
+const description = 'AesCode X Nexus starts online and ends with a continuous 24-hour MedTech final in Pune. Explore the format, planned rewards and previous edition.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  currentPath={hackathonPath}
+  socialImagePath="/assets/event/share.jpg"
+  socialImageAlt="AesCode X Nexus, April 2027 in Pune, with the engraved exposure plates."
+>
+  <div class="event">
+    <section class="hero dark-surface" aria-labelledby="event-title">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <img class="signature" src="/assets/brand/aescode-braille.png" alt="" width="1409" height="211" />
+          <p class="event-date"><time datetime={event.dateTime}>{event.month}</time> · {event.city}</p>
+          <h1 id="event-title">AesCode <strong>X</strong><br /> Nexus</h1>
+          <p class="event-venue">{event.venue}</p>
+          <p class="event-overview">{event.overview}</p>
+          <div class="hero-actions">
+            {registration.state === 'open'
+              ? <a class="primary-action" href={registration.form}>Apply on Google Forms</a>
+              : <a class="primary-action" href="#format">See the format</a>}
+            <a class="event-link" href="#partners">Partner with the hackathon</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="overprint">X</div>
+          <div class="overprint overprint--outline">X</div>
+          <img class="exposure-plates" src="/assets/event/exposure-plates.webp" alt="" width="1298" height="1140" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <section class="format dark-surface" id="format" aria-labelledby="format-title">
+      <div class="shell format-layout">
+        <h2 id="format-title" tabindex="-1">How the hackathon works</h2>
+        <ol class="rounds">
+          {event.rounds.map(round => (
+            <li>
+              <h3>{round.title}</h3>
+              <p>{round.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="editorial archive" id="previous-edition" aria-labelledby="archive-title">
+      <div class="shell columns">
+        <div>
+          <p class="record-date"><time datetime={event.archive.year}>{event.archive.year}</time> · Nexus 3.0, Pune</p>
+          <h2 id="archive-title" tabindex="-1">What teams built at Cohort 1</h2>
+        </div>
+        <div>
+          <p>{event.archive.body}</p>
+          <a class="event-link" href={event.archive.url}>Explore the Cohort 1 archive</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial applications" id="applications" aria-labelledby="applications-title">
+      <div class="shell columns">
+        <h2 id="applications-title" tabindex="-1">Hackathon registration</h2>
+        <div>
+          <p>{registration.description}</p>
+          {registration.state === 'open' && (
+            <>
+              <dl class="entry-details">
+                <div><dt>Eligibility</dt><dd>{registration.details.eligibility}</dd></div>
+                <div><dt>Team size</dt><dd>{registration.details.teamSize}</dd></div>
+                <div><dt>Deliverables</dt><dd>{registration.details.deliverables}</dd></div>
+                <div><dt>Deadline</dt><dd>{registration.details.deadline}</dd></div>
+              </dl>
+              <div class="entry-actions">
+                <a class="primary-action" href={registration.form}>Apply on Google Forms</a>
+                <a class="event-link" href={registration.details.rules?.href}>Read the full rules</a>
+                <a class="event-link" href="#contact">Contact the organizers</a>
+              </div>
+            </>
+          )}
+          <div class="rewards">
+            <h3>Planned rewards</h3>
+            <p>{event.rewards}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial" id="partners" aria-labelledby="partners-title">
+      <div class="shell columns">
+        <h2 id="partners-title" tabindex="-1">Contribute to the hackathon</h2>
+        <div>
+          <p>We welcome enquiries from clinicians with a challenge to propose, technical mentors and organizations interested in supporting teams.</p>
+          {partnerEmail
+            ? <a class="event-link" href={`mailto:${partnerEmail}?subject=Hackathon%20partner%20enquiry`}>Send a partner enquiry</a>
+            : <p class="availability">Partner enquiry details will appear here.</p>}
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial" id="contact" aria-labelledby="contact-title">
+      <div class="shell columns">
+        <h2 id="contact-title" tabindex="-1">Contact the organizers</h2>
+        {organizerEmail ? (
+          <div>
+            <p>For event questions, <a class="event-link" href={`mailto:${organizerEmail}?subject=AesCode%20X%20Nexus%20enquiry`}>email the organizing team</a>.</p>
+            <p>{organizerEmail}</p>
+          </div>
+        ) : <p class="availability">Organizer contact details will appear here.</p>}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .event {
+    --ink: #16251f;
+    --paper: #fafaf4;
+    --paper-soft: #eef1e9;
+    --muted: #425c51;
+    --teal: #075b53;
+    --night: #101b19;
+    --night-copy: #f1f4ed;
+    --night-muted: #c1d5cb;
+    --mint: #a9e3cf;
+    --rule: #c5d1c5;
+    --night-rule: #354b43;
+    --focus: #08766a;
+    --gutter: clamp(1.125rem, 5vw, 5.625rem);
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .event :is(a, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
+  .event ::selection { background: var(--mint); color: var(--ink); }
+
+  .shell { width: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; }
+  .dark-surface {
+    --focus: var(--mint);
+    color: var(--night-copy);
+    background-color: var(--night);
+  }
+  .hero {
+    overflow: clip;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 59px, #b2dacc0a 59px 60px),
+      repeating-linear-gradient(0deg, transparent 0 59px, #b2dacc0a 59px 60px);
+  }
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+    gap: clamp(1.25rem, 3vw, 2.75rem);
+    min-height: clamp(32rem, 43vw, 39rem);
+    align-items: center;
+  }
+  .hero-copy { z-index: 1; padding-block: clamp(2rem, 5.3vw, 4.75rem); }
+  .signature { width: clamp(6.25rem, 8.3vw, 8rem); height: auto; margin-bottom: clamp(1.2rem, 2.7vw, 2.3rem); }
+  .event-date { color: var(--mint); font: 600 .9rem/1.35 ui-monospace, monospace; letter-spacing: .07em; text-transform: uppercase; }
+  .hero h1 {
+    margin-block: .14em .19em;
+    font-size: clamp(3.6rem, 7.8vw, 7.6rem);
+    font-weight: 700;
+    line-height: .86;
+    letter-spacing: -.08em;
+    overflow-wrap: anywhere;
+  }
+  .hero h1 strong { color: var(--mint); font-weight: 700; }
+  .event-venue { font-size: clamp(1.1rem, 1.63vw, 1.43rem); font-weight: 650; line-height: 1.22; }
+  .event-overview { color: var(--night-muted); max-width: 43ch; margin-top: .55rem; font-size: clamp(1rem, 1.34vw, 1.15rem); }
+  .hero-actions, .entry-actions { display: flex; gap: .45rem 1.2rem; flex-wrap: wrap; align-items: center; margin-top: 1.35rem; }
+  .primary-action, .event-link { display: inline-flex; min-height: 44px; align-items: center; width: fit-content; }
+  .primary-action {
+    background: var(--mint);
+    color: var(--ink);
+    padding: .5rem 1rem;
+    line-height: 1.23;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 140ms ease-out;
+  }
+  .primary-action:hover { background: #c4eddc; }
+  .primary-action:active { background: #79c4ac; }
+  .event-link { color: var(--teal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .21em; }
+  .event-link:hover { text-decoration-thickness: 2px; }
+  .dark-surface .event-link { color: var(--night-copy); }
+
+  .hero-art {
+    position: relative;
+    align-self: stretch;
+    display: grid;
+    align-items: center;
+    min-width: 0;
+    isolation: isolate;
+  }
+  .overprint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: #5ccfbb28;
+    font-size: clamp(18rem, 44vw, 41rem);
+    font-weight: 700;
+    line-height: .8;
+    letter-spacing: -.04em;
+    transform: translate(-49%, -50%) rotate(-9deg);
+    user-select: none;
+  }
+  .overprint--outline {
+    color: transparent;
+    -webkit-text-stroke: 1px #9aebd15e;
+    transform: translate(-46%, -51%) rotate(-9deg);
+  }
+  .exposure-plates { position: relative; width: 100%; height: auto; }
+
+  .format { border-top: 1px solid var(--night-rule); }
+  .format-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 1.7rem; align-items: start; padding-block: clamp(1.45rem, 3vw, 2.7rem); }
+  .format h2 { font-weight: 700; font-size: clamp(1.25rem, 2.35vw, 2.25rem); line-height: 1.07; letter-spacing: -.035em; }
+  .rounds { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; list-style: none; }
+  .rounds li { padding-inline-start: .95rem; border-inline-start: 1px solid #719486; }
+  .rounds h3 { font-weight: 700; font-size: clamp(1rem, 1.4vw, 1.23rem); margin-bottom: .3rem; color: var(--mint); }
+  .rounds p { color: var(--night-muted); max-width: 33ch; }
+
+  .editorial { border-bottom: 1px solid var(--rule); }
+  .editorial:last-child { border-bottom: 0; }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+    gap: clamp(1.2rem, 5vw, 4.8rem);
+    padding-block: clamp(2.35rem, 5.25vw, 4.65rem);
+    align-items: start;
+  }
+  .editorial h2 { font-weight: 700; font-size: clamp(2.1rem, 4.45vw, 4rem); line-height: .98; letter-spacing: -.055em; max-width: 15ch; }
+  .editorial p { max-width: 57ch; font-size: clamp(1rem, 1.5vw, 1.17rem); }
+  .archive .record-date {
+    color: var(--teal);
+    font: 700 .76rem/1.35 ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: .065em;
+    margin-bottom: .7rem;
+  }
+  .archive .event-link { margin-top: .25rem; }
+  .applications { background: var(--paper-soft); }
+  .rewards { border-top: 1px solid #aebfb2; margin-top: 1.2rem; padding-top: .9rem; }
+  .rewards h3 { font-weight: 700; color: var(--teal); font-size: 1.05rem; margin-bottom: .2rem; }
+  .availability { margin-top: .6rem; color: var(--muted); }
+  #contact .availability { margin-top: 0; }
+  .entry-details { margin-top: 1rem; }
+  .entry-details div { border-top: 1px solid var(--rule); padding-block: .65rem; }
+  .entry-details dt { font-weight: 700; }
+  .entry-details dd { overflow-wrap: anywhere; }
+
+  @media (max-width: 47.99rem) {
+    .hero-layout, .format-layout, .columns { grid-template-columns: 1fr; }
+    .hero-layout { gap: 0; min-height: auto; }
+    .hero-copy { padding-block: 1.7rem 0; }
+    .hero h1 { font-size: clamp(3.45rem, 14.2vw, 6rem); }
+    .hero-art { justify-items: center; min-height: 220px; }
+    .exposure-plates { max-width: 29rem; }
+    .overprint { font-size: clamp(15rem, 72vw, 26rem); }
+    .format-layout { gap: 1rem; }
+    .rounds { gap: .85rem; }
+    .rounds li { padding-inline-start: .7rem; }
+    .rounds p { font-size: .95rem; }
+    .columns { gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .primary-action { transition: none; }
+  }
+</style>

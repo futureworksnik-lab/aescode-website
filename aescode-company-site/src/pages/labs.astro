@@ -1,0 +1,382 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { event } from '../content/hackathon/event';
+import { partnerEmail } from '../content/hackathon/registration';
+import { programs } from '../content/labs';
+import { hackathonPath, labsPath, publicMailbox } from '../lib/site-links';
+
+const labsMailbox = publicMailbox(import.meta.env.AES_LABS_EMAIL);
+const labsMailto = labsMailbox ? `mailto:${labsMailbox}?subject=AesCode%20Labs%20enquiry` : undefined;
+---
+
+<BaseLayout
+  title="AesCode Labs | Workshops and MedTech projects"
+  description="Discover AesCode Labs workshops, the April 2027 Nexus hackathon in Pune, and plans for students and clinicians to develop MedTech projects."
+  currentPath={labsPath}
+  socialImagePath="/assets/brand/labs-social.jpg"
+  socialImageAlt="AesCode Labs with the engraved eye-band artwork."
+>
+  <section class="cover" id="overview" aria-labelledby="labs-title">
+    <div class="site-shell cover-grid">
+      <div class="cover-copy">
+        <img class="braille" src="/assets/brand/aescode-braille.png" width="1409" height="211" alt="" />
+        <h1 id="labs-title">AesCode <span>Labs</span></h1>
+        <p class="lead">Labs brings students, clinicians and engineers together to explore clinical AI and develop MedTech projects. Start with our next hackathon, or see the workshop that began this work.</p>
+        <div class="actions">
+          <a class="button" href={hackathonPath}>Explore the hackathon</a>
+          <a class="text-link secondary" href="#workshops">See our first workshop</a>
+        </div>
+      </div>
+      <div class="cover-art" aria-hidden="true">
+        <img
+          src="/assets/home/labs-eye-band.webp"
+          srcset="/assets/home/labs-eye-band-768.webp 768w, /assets/home/labs-eye-band.webp 1440w"
+          sizes="(max-width: 680px) 145vw, 80vw"
+          width="1440" height="480" alt="" fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="event" id="event" aria-labelledby="labs-event-title">
+    <div class="site-shell event-grid">
+      <div>
+        <h2 id="labs-event-title">Coming up in {event.city}</h2>
+        <p class="event-name">{event.name}</p>
+      </div>
+      <div>
+        <p class="event-meta"><time datetime={event.dateTime}>{event.month}</time> · {event.venue}, {event.city}</p>
+        <p class="event-summary">Teams will begin with a virtual round. Finalists will meet in {event.city} for a 24-hour build. The event page carries registration details and ways to partner.</p>
+        <a class="cta text-link" href={hackathonPath}>Visit the event page</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="workshop" id="workshops" aria-labelledby="workshop-title">
+    <div class="site-shell columns">
+      <h2 id="workshop-title">Our first workshop</h2>
+      <div class="entry">
+        <p class="workshop-meta"><time datetime="2026-10-25">25 October 2026</time> · Kerala, India</p>
+        <h3>Clinical AI Decision Lab</h3>
+        <p class="copy">AesCode founder Nikhil Gour delivered the Clinical AI Decision Lab workshop in collaboration with the Medical Students’ Association of India. It marked the start of our workshop program. We welcome enquiries from educators interested in hosting a future session.</p>
+        <a class="cta text-link secondary" href="#contact">Ask about hosting a workshop</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="programs site-shell" id="programs" aria-labelledby="programs-title">
+    <h2 id="programs-title">Programs in development</h2>
+    <p class="copy">These are the programs we are preparing. Each will have its own participation details when it opens.</p>
+    <ul class="ledger" role="list">
+      {programs.map(({ title, status, description }) => (
+        <li class="entry-row">
+          <h3>{title}</h3>
+          <p class="status">{status}</p>
+          <p class="program-description">{description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="end">
+    <div class="site-shell end-grid">
+      <section id="participate" aria-labelledby="participate-title">
+        <h2 id="participate-title">Take part in Labs</h2>
+        <p class="copy">
+          Students and engineers can follow the hackathon for entry details. Clinicians and educators can get in touch about a workshop or suggest a clinical problem for a future event.
+          {partnerEmail && ' Institutions interested in supporting the April hackathon can contact the event team directly.'}
+        </p>
+        <div class="actions participation-actions">
+          {partnerEmail && <a class="text-link secondary" href={`${hackathonPath}#partners`}>Hackathon partnership enquiries</a>}
+          <a class="text-link secondary" href="#contact">Contact Labs</a>
+        </div>
+      </section>
+      <section id="contact" aria-labelledby="labs-contact-title">
+        <h2 id="labs-contact-title">Contact Labs</h2>
+        {labsMailto ? (
+          <>
+            <p class="copy">Tell us what you would like to do, who would be involved and how we can reach you. Please leave patient information out of your message.</p>
+            <a class="cta text-link secondary" href={labsMailto}>Email Labs</a>
+          </>
+        ) : <p class="copy">Labs contact details will be added here.</p>}
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .cover {
+    overflow: clip;
+    background: var(--color-hero-paper);
+  }
+
+  .cover-grid {
+    min-height: clamp(440px, 42vw, 640px);
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: 3vw;
+    padding-block: clamp(45px, 5vw, 74px);
+  }
+
+  .braille {
+    width: clamp(96px, 9vw, 136px);
+    height: auto;
+    margin-bottom: clamp(18px, 2vw, 32px);
+  }
+
+  h1 {
+    font-size: clamp(3.8rem, 8vw, 8.4rem);
+    line-height: .88;
+    letter-spacing: -.05em;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  h1 span {
+    display: block;
+    color: var(--color-teal-editorial);
+  }
+
+  .lead {
+    max-width: 36ch;
+    margin-block: 30px 22px;
+    color: var(--color-secondary-text);
+    font-size: clamp(1.05rem, 1.65vw, 1.45rem);
+    line-height: 1.46;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 22px;
+  }
+
+  .actions a,
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 650;
+  }
+
+  .button {
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--color-ink);
+    color: white;
+    box-shadow: 0 4px 10px #13161b24;
+  }
+
+  .button:active { box-shadow: 0 1px 3px #13161b24; }
+  .secondary { color: var(--color-teal-editorial); }
+
+  .cover-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    overflow: clip;
+    aspect-ratio: 1.285;
+    background: radial-gradient(ellipse at center, #fff 7%, #f4f2eb 68%, #f7f6f5 100%);
+  }
+
+  .cover-art::before,
+  .cover-art::after {
+    position: absolute;
+    z-index: -1;
+    inset: 6% 5%;
+    border-block: 1px solid #74989c50;
+    content: "";
+  }
+
+  .cover-art::after {
+    inset: 3% 8%;
+    border-block: 0;
+    border-inline: 1px solid #74989c35;
+  }
+
+  .cover-art img {
+    position: absolute;
+    width: 160%;
+    height: auto;
+    max-width: none;
+    mix-blend-mode: multiply;
+  }
+
+  .event {
+    padding-block: clamp(37px, 4.8vw, 70px);
+    background: #103238;
+    color: #f4f6ef;
+  }
+
+  .event-grid,
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 26px 7vw;
+  }
+
+  .event-grid { align-items: center; }
+  .event a:focus-visible { outline-color: #a5e6da; }
+  .event a:hover { color: #b8e8de; }
+
+  .event h2 {
+    margin-bottom: 12px;
+    color: #b8e8de;
+    font-size: clamp(1.22rem, 2vw, 1.72rem);
+    letter-spacing: -.03em;
+  }
+
+  .event-name {
+    font-size: clamp(2.4rem, 5vw, 5.2rem);
+    font-weight: 700;
+    line-height: .96;
+    letter-spacing: -.048em;
+  }
+
+  .event-meta,
+  .workshop-meta {
+    margin-bottom: 8px;
+    color: var(--color-teal-editorial);
+    font-size: .92rem;
+    font-weight: 650;
+  }
+
+  .event-meta { color: #b8e8de; }
+  .event-summary { max-width: 55ch; font-size: 1.05rem; }
+
+  .workshop,
+  .programs,
+  .end-grid { padding-block: clamp(48px, 6.4vw, 100px); }
+  .workshop { background: #eef1e9; }
+
+  h2 {
+    font-weight: 670;
+    font-size: clamp(2.2rem, 4.6vw, 4.55rem);
+    line-height: .99;
+    letter-spacing: -.045em;
+    overflow-wrap: break-word;
+  }
+
+  .entry {
+    border-top: 1px solid #819b96;
+    padding-top: 16px;
+  }
+
+  .entry h3 {
+    margin-bottom: 16px;
+    font-size: clamp(1.75rem, 3.1vw, 3.1rem);
+    font-weight: 650;
+    line-height: 1.02;
+    letter-spacing: -.04em;
+  }
+
+  .copy {
+    max-width: 57ch;
+    font-size: 1.06rem;
+    color: var(--color-secondary-text);
+  }
+
+  .cta { margin-top: 8px; }
+  .programs .copy { margin-top: 13px; }
+
+  .ledger {
+    margin-top: 32px;
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .entry-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, .85fr);
+    gap: 15px 2.5vw;
+    align-items: baseline;
+    padding-block: 17px;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .entry-row h3 {
+    font-size: 1.25rem;
+    font-weight: 650;
+    line-height: 1.12;
+    letter-spacing: -.029em;
+  }
+
+  .program-description {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 54ch;
+    color: var(--color-secondary-text);
+  }
+
+  .status {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    color: var(--color-teal-editorial);
+    font-weight: 680;
+    text-align: right;
+  }
+
+  .end { background: #f1f5f2; }
+
+  .end-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .65fr);
+    gap: 28px 9vw;
+  }
+
+  .end h2 {
+    margin-bottom: 13px;
+    font-size: clamp(1.9rem, 3.8vw, 3.8rem);
+  }
+
+  .end section + section {
+    padding-left: 4vw;
+    border-left: 1px solid var(--color-divider);
+  }
+
+  .participation-actions { margin-top: 8px; }
+
+  @media (max-width: 680px) {
+    .cover-grid,
+    .event-grid,
+    .columns,
+    .end-grid { grid-template-columns: minmax(0, 1fr); }
+
+    .cover-grid {
+      min-height: 0;
+      gap: 16px;
+      padding-block: 34px 22px;
+    }
+
+    .cover-art { aspect-ratio: 1.65; }
+    .cover-art img { width: 151%; }
+    .lead { margin-block: 22px 15px; }
+    .event-grid { gap: 16px; }
+    .event h2 { margin-bottom: 8px; }
+
+    .entry-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+      gap: 8px 12px;
+    }
+
+    .program-description {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      font-size: .96rem;
+    }
+
+    .status {
+      grid-column: 2;
+      font-size: .88rem;
+    }
+
+    .end section + section {
+      padding: 22px 0 0;
+      border-top: 1px solid var(--color-divider);
+      border-left: 0;
+    }
+  }
+</style>

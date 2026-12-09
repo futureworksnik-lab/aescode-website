@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci --prefix aescode-company-site",
+  "buildCommand": "npm --prefix aescode-company-site run build",
+  "outputDirectory": "aescode-company-site/dist",
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  }
+}
