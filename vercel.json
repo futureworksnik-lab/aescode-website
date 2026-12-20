@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "npm ci --prefix aescode-company-site",
-  "buildCommand": "INDEXNOW_KEY=d8dbace08fd00351b103ba1168d842eb AES_ALLOW_INDEXING=true AES_HOSPITAL_EMAIL=partnerships@aescode.nexus AES_INVESTOR_EMAIL=hi@aescode.nexus AES_LABS_EMAIL=hi@aescode.nexus AES_HACKATHON_REGISTRATION_STATE=announcement npm --prefix aescode-company-site run build",
+  "buildCommand": "AES_ALLOW_INDEXING=true AES_HOSPITAL_EMAIL=partnerships@aescode.nexus AES_INVESTOR_EMAIL=hi@aescode.nexus AES_LABS_EMAIL=hi@aescode.nexus AES_HACKATHON_REGISTRATION_STATE=announcement npm --prefix aescode-company-site run build",
   "outputDirectory": "aescode-company-site/dist",
   "redirects": [
     {
@@ -88,6 +88,11 @@
   "git": {
     "deploymentEnabled": {
       "main": true
+    }
+  },
+  "build": {
+    "env": {
+      "INDEXNOW_KEY": "d8dbace08fd00351b103ba1168d842eb"
     }
   }
 }
