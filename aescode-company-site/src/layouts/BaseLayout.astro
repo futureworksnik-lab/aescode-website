@@ -1,7 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { allowSiteIndexing } from '../lib/site-links';
+import { allowSiteIndexing, brandWordmark } from '../lib/site-links';
 import '../styles/global.css';
 
 interface Props {
@@ -18,6 +18,29 @@ const socialImage = new URL(socialImagePath, Astro.site);
 const imageDescription = socialImageAlt ?? (socialImagePath === '/assets/brand/company-social.jpg'
   ? 'AesCode wordmark and teal-accented clinical AI artwork.' : undefined);
 const allowIndexing = Boolean(canonicalURL) && allowSiteIndexing;
+const home = new URL('/', Astro.site);
+const website = { '@id': new URL('#website', home).href };
+const publisher = { '@id': new URL('#organization', home).href };
+const schema = canonicalURL && {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...(currentPath === '/' ? [
+      { ...publisher, '@type': 'Organization', name: 'AesCode', url: home.href,
+        logo: new URL(brandWordmark, home).href },
+      { ...website, '@type': 'WebSite', name: 'AesCode', url: home.href, publisher },
+    ] : []),
+    {
+      '@type': 'WebPage',
+      '@id': canonicalURL.href,
+      url: canonicalURL.href,
+      name: title,
+      description,
+      inLanguage: 'en',
+      isPartOf: website,
+      publisher,
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -31,6 +54,8 @@ const allowIndexing = Boolean(canonicalURL) && allowSiteIndexing;
     <title>{title}</title>
     <meta name="description" content={description} />
     {!allowIndexing && <meta name="robots" content="noindex, nofollow" />}
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
+    <meta property="og:site_name" content="AesCode" />
     <meta property="og:type" content="website" />
     {canonicalURL && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:title" content={title} />
