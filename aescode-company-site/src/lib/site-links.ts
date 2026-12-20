@@ -1,5 +1,6 @@
+import { company, founder } from './entity-registry';
 export const verificationHref = '#how-verification-works';
-export const brandWordmark = '/assets/brand/aescode-logo-horizontal.webp';
+export const brandWordmark = company.logo;
 export const allowSiteIndexing = import.meta.env.AES_ALLOW_INDEXING === 'true'
   && (!import.meta.env.VERCEL_ENV || import.meta.env.VERCEL_ENV === 'production');
 
@@ -12,11 +13,11 @@ export const localLinks = [
 
 export const ethicsPath = '/ai-ethics/';
 export const faqPath = '/faq/';
-export const teamPath = '/meet-the-team/';
+export const teamPath = founder.path;
 export const supportLinks = [
   { label: 'AI Ethics', href: ethicsPath },
   { label: 'FAQ', href: faqPath },
-  { label: 'Meet the Team', href: teamPath },
+  { label: 'Founder', href: teamPath },
 ];
 
 export const hackathonPath = '/hackathon';

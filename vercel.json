@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "npm ci --prefix aescode-company-site",
-  "buildCommand": "AES_ALLOW_INDEXING=true AES_HOSPITAL_EMAIL=partnerships@aescode.nexus AES_INVESTOR_EMAIL=hi@aescode.nexus AES_LABS_EMAIL=hi@aescode.nexus AES_HACKATHON_REGISTRATION_STATE=announcement npm --prefix aescode-company-site run build",
+  "buildCommand": "INDEXNOW_KEY=d8dbace08fd00351b103ba1168d842eb AES_ALLOW_INDEXING=true AES_HOSPITAL_EMAIL=partnerships@aescode.nexus AES_INVESTOR_EMAIL=hi@aescode.nexus AES_LABS_EMAIL=hi@aescode.nexus AES_HACKATHON_REGISTRATION_STATE=announcement npm --prefix aescode-company-site run build",
   "outputDirectory": "aescode-company-site/dist",
   "redirects": [
     {
@@ -16,18 +16,78 @@
     },
     {
       "source": "/about",
-      "destination": "/meet-the-team/",
-      "permanent": false
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/about/",
-      "destination": "/meet-the-team/",
-      "permanent": false
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/meet-the-team",
+      "destination": "/nikhil-gour",
+      "permanent": true
+    },
+    {
+      "source": "/meet-the-team/",
+      "destination": "/nikhil-gour",
+      "permanent": true
+    },
+    {
+      "source": "/product/",
+      "destination": "/product",
+      "permanent": true
+    },
+    {
+      "source": "/for-hospitals/",
+      "destination": "/for-hospitals",
+      "permanent": true
+    },
+    {
+      "source": "/for-investors/",
+      "destination": "/for-investors",
+      "permanent": true
+    },
+    {
+      "source": "/labs/",
+      "destination": "/labs",
+      "permanent": true
+    },
+    {
+      "source": "/hackathon/",
+      "destination": "/hackathon",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/nikhil-gour/",
+      "destination": "/nikhil-gour",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-ethics",
+      "destination": "/ai-ethics/",
+      "permanent": true
+    },
+    {
+      "source": "/cohort1",
+      "destination": "/cohort1/",
+      "permanent": true
     }
   ],
   "git": {
     "deploymentEnabled": {
-      "main": false
+      "main": true
     }
   }
 }

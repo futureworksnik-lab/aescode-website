@@ -1,7 +1,8 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { allowSiteIndexing, brandWordmark } from '../lib/site-links';
+import { allowSiteIndexing } from '../lib/site-links';
+import { pageGraph, company } from '../lib/entity-registry';
 import '../styles/global.css';
 
 interface Props {
@@ -12,35 +13,13 @@ interface Props {
   socialImageAlt?: string;
 }
 
-const { title, description, currentPath, socialImagePath = '/assets/brand/company-social.jpg', socialImageAlt } = Astro.props;
+const { title, description, currentPath, socialImagePath = '/assets/brand/company-card.jpg', socialImageAlt } = Astro.props;
 const canonicalURL = currentPath === '/404' ? undefined : new URL(currentPath, Astro.site);
 const socialImage = new URL(socialImagePath, Astro.site);
-const imageDescription = socialImageAlt ?? (socialImagePath === '/assets/brand/company-social.jpg'
-  ? 'AesCode wordmark and teal-accented clinical AI artwork.' : undefined);
+const imageDescription = socialImageAlt ?? (socialImagePath === '/assets/brand/company-card.jpg'
+  ? 'AesCode — Local evidence for clinical AI.' : undefined);
 const allowIndexing = Boolean(canonicalURL) && allowSiteIndexing;
-const home = new URL('/', Astro.site);
-const website = { '@id': new URL('#website', home).href };
-const publisher = { '@id': new URL('#organization', home).href };
-const schema = canonicalURL && {
-  '@context': 'https://schema.org',
-  '@graph': [
-    ...(currentPath === '/' ? [
-      { ...publisher, '@type': 'Organization', name: 'AesCode', url: home.href,
-        logo: new URL(brandWordmark, home).href },
-      { ...website, '@type': 'WebSite', name: 'AesCode', url: home.href, publisher },
-    ] : []),
-    {
-      '@type': 'WebPage',
-      '@id': canonicalURL.href,
-      url: canonicalURL.href,
-      name: title,
-      description,
-      inLanguage: 'en',
-      isPartOf: website,
-      publisher,
-    },
-  ],
-};
+const schema = canonicalURL && pageGraph(canonicalURL, title, description);
 ---
 
 <!doctype html>
@@ -55,13 +34,20 @@ const schema = canonicalURL && {
     <meta name="description" content={description} />
     {!allowIndexing && <meta name="robots" content="noindex, nofollow" />}
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
-    <meta property="og:site_name" content="AesCode" />
+    <meta property="og:site_name" content={company.name} />
     <meta property="og:type" content="website" />
     {canonicalURL && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImage} />
     {imageDescription && <meta property="og:image:alt" content={imageDescription} />}
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    {imageDescription && <meta name="twitter:image:alt" content={imageDescription} />}
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
   </head>

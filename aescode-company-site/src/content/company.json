@@ -1,6 +1,6 @@
 {
   "product": {
-    "title": "Evaluating radiology AI at your hospital | AesCode Core",
+    "title": "Radiology AI evaluation and continuous monitoring | AesCode Core",
     "description": "AesCode Core is in development for local evaluation and ongoing monitoring of radiology AI. See what we’ve tested and what remains open.",
     "heading": "Evaluating radiology AI at your hospital",
     "definition": "We’re building AesCode Core to help hospitals evaluate radiology AI before adoption and keep checking it as software, equipment and patient populations change.",
@@ -25,10 +25,13 @@
         ]
       },
       {
-        "label": "After a software update",
+        "label": "What does continuous monitoring check?",
         "blocks": [
           {
-            "text": "Suppose fewer exams receive a high score. Did the software change, did the mix of patients change, or are results missing? We’re designing monitoring around questions like these."
+            "text": "Continuous monitoring compares new results with a baseline over time. For example, a hospital could track the share of eligible exams that receive a result and the share of returned scores above a fixed cutoff."
+          },
+          {
+            "text": "Drift detection can flag a shift in scores after a software update. Missing results or a different mix of patients could also explain the shift. To tell whether accuracy changed, compare results with a clinical reference in both periods."
           }
         ]
       },
@@ -43,8 +46,8 @@
     ]
   },
   "for-hospitals": {
-    "title": "Bring the decision your vendor study leaves open | AesCode",
-    "description": "A study elsewhere can help your committee frame a question. Start with what your team still needs to know about its patients or workflow. See the clinical and data questions an assessment starts with.",
+    "title": "How to evaluate clinical AI in production | AesCode for hospitals",
+    "description": "Check which eligible exams received AI results, compare those results with a clinical reference and identify which patients the evidence covers.",
     "heading": "Bring the decision your vendor study leaves open",
     "definition": "A study elsewhere can help your committee frame a question. Start with what your team still needs to know about its patients or workflow.",
     "sections": [
@@ -57,10 +60,13 @@
         ]
       },
       {
-        "label": "Start with the records available",
+        "label": "How do we know the AI is working in practice?",
         "blocks": [
           {
-            "text": "Ask imaging IT which exams should have received a result and which results arrived. Ask the radiology lead what clinical evidence is available to check those results. Agree on what to review again after the next software update."
+            "text": "Start with coverage. Ask imaging IT to match eligible exams to results for the same period and tool version. Count missing results separately."
+          },
+          {
+            "text": "Then check performance. Ask the radiology lead to compare results with an agreed clinical reference and identify which patient groups have too few reviewed exams to support a conclusion."
           }
         ]
       },

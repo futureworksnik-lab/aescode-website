@@ -2,49 +2,19 @@
 import EditorialLayout from '../layouts/EditorialLayout.astro';
 import { teamPath } from '../lib/site-links';
 
-const name = 'Nikhil “Nick” Gour';
-const role = 'Founder';
-const linkedin = 'https://www.linkedin.com/in/nikhil-gour-aescode';
-const portrait = '/assets/team/nikhil-gour.webp';
-const portraitAlt = `Portrait of ${name}`;
-const bio = [
-  "Nikhil “Nick” Gour founded AesCode and leads the design of its clinical AI assessment method. His work starts with the version a hospital is considering and who the evidence represents. The next question is what the hospital uses as a clinical reference.",
-  "On 25 October 2026, he delivered the Clinical AI Decision Lab in Kerala in collaboration with the Medical Students’ Association of India. He brings the same focus on evidence to AesCode Labs."
-];
-const profileUrl = new URL(teamPath, Astro.site);
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  '@id': profileUrl.href,
-  url: profileUrl.href,
-  mainEntity: {
-    '@type': 'Person',
-    '@id': new URL('#nikhil-gour', profileUrl).href,
-    name,
-    alternateName: 'Nick Gour',
-    jobTitle: role,
-    description: bio.join(' '),
-    url: profileUrl.href,
-    image: new URL(portrait, Astro.site).href,
-    worksFor: {
-      '@type': 'Organization',
-      name: 'AesCode',
-      url: new URL('/', Astro.site).href,
-    },
-    sameAs: [linkedin],
-  },
-};
----
+import { founder, activeProfiles } from '../lib/entity-registry';
 
+const { name, role, portrait, bio } = founder;
+const portraitAlt = `Portrait of ${name}`;
+---
 <EditorialLayout
-  title="Nikhil “Nick” Gour | Founder of AesCode"
-  description="Nikhil “Nick” Gour leads clinical AI assessment design at AesCode. He delivered the Clinical AI Decision Lab in Kerala."
+  title="Nikhil Gour | Founder of AesCode"
+  description="Nikhil Gour leads clinical AI assessment design at AesCode. He delivered the Clinical AI Decision Lab in Kerala."
   currentPath={teamPath}
-  heading="Meet the Team"
-  socialImagePath={portrait}
-  socialImageAlt={portraitAlt}
+  heading="Founder of AesCode"
+  socialImagePath="/assets/team/founder-social.jpg"
+  socialImageAlt={portraitAlt + ", solo founder of AesCode"}
 >
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
   <section class="profile" aria-labelledby="nikhil-gour">
     <img src={portrait} alt={portraitAlt} width="640" height="960" />
     <div>
@@ -52,7 +22,10 @@ const schema = {
       <p class="role">{role}</p>
       {bio.map(paragraph => <p class="bio">{paragraph}</p>)}
       <ul class="profile-links" aria-label="Founder profiles" role="list">
-        <li><a href={linkedin} class="text-link">LinkedIn</a></li>
+        <li><a href="/" class="text-link">About AesCode</a></li>
+        {activeProfiles(founder.profiles).map(({ url, platform }) => (
+          <li><a href={url} class="text-link">{platform}</a></li>
+        ))}
         <li><a href="/labs#workshops" class="text-link">Read the Clinical AI Decision Lab record</a></li>
       </ul>
     </div>

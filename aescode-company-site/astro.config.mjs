@@ -3,10 +3,10 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
-// https://astro.build/config
+import { site, writeIndexNowKey } from './scripts/indexnow-shared.mjs';
 export default defineConfig({
-  site: 'https://www.aescode.nexus',
-  integrations: [react()],
+  site,
+  integrations: [react(), { name: 'indexnow-key', hooks: { 'astro:build:done': writeIndexNowKey } }],
   vite: {
     plugins: [tailwindcss()]
   }

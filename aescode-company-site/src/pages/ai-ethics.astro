@@ -17,7 +17,7 @@ const principles = [
   },
   {
     "title": "Name the decision owner",
-    "body": "The hospital decides who has access and what action to take. The assessment method is read-only by design."
+    "body": "The hospital decides who may access records. Assign a lead to investigate missing results, a clinician to review performance and a committee to decide when to reassess the tool."
   }
 ];
 
@@ -44,11 +44,11 @@ const references = [
 ---
 
 <EditorialLayout
-  title="AI Ethics | AesCode"
+  title="Hospital AI governance and ethics | AesCode"
   description="AesCode’s principles for local evidence, data access and the limits of clinical AI evaluation, with three research references."
   currentPath={ethicsPath}
   heading="AI Ethics"
-  intro="A result has a setting, a patient group and a tool version. Record all three before using it to inform a decision."
+  intro="A hospital AI governance framework defines who reviews the evidence, what changes trigger a new assessment and who decides how to respond."
 >
   <div class="principles">
     {principles.map(({ title, body }) => (
