@@ -37,14 +37,14 @@ const inactiveState = requestedState === 'closed' ? 'closed'
   : requestedState === 'paused' || requestedState === 'open' ? 'paused'
   : 'announcement';
 const inactiveCopy = {
-  announcement: 'Applications have yet to open. Check this page for eligibility, deadlines and the application form.',
+  announcement: 'Applications are not open.',
   closed: 'Applications are closed.',
-  paused: 'Applications are temporarily paused. Check this page for updates.',
+  paused: 'Applications are paused.',
 };
 
 export const registration = openForm ? {
   state: 'open',
-  description: 'Register your interest in taking part. Enter your details in the event registration form.',
+  description: 'Applications are open. Check the eligibility, team size, deliverables and deadline before submitting.',
   form: openForm.href,
   details,
 } as const : {

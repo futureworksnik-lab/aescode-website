@@ -1,5 +1,5 @@
 ---
-import { brandWordmark, localLinks, otherProperties } from '../lib/site-links';
+import { brandWordmark, localLinks, otherProperties, supportLinks } from '../lib/site-links';
 
 const { currentPath } = Astro.props;
 const year = new Date().getFullYear();
@@ -8,9 +8,12 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-content">
-      <a class="brand" href="/" aria-label="AesCode home">
-        <img src={brandWordmark} alt="" width="800" height="123" loading="lazy" />
-      </a>
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="AesCode home">
+          <img src={brandWordmark} alt="" width="800" height="123" loading="lazy" />
+        </a>
+        <p>Local evidence for clinical AI</p>
+      </div>
       <nav class="footer-nav" aria-label="Company navigation">
         <p>Company</p>
         <ul>
@@ -24,6 +27,12 @@ const year = new Date().getFullYear();
           {otherProperties.map(({ label, href }) => (
             <li><a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a></li>
           ))}
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="More about AesCode">
+        <p>More about AesCode</p>
+        <ul>
+          {supportLinks.map(({ label, href }) => <li><a href={href} aria-current={currentPath === href ? "page" : undefined}>{label}</a></li>)}
         </ul>
       </nav>
     </div>
@@ -44,7 +53,7 @@ const year = new Date().getFullYear();
 
   .footer-content {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 160px) minmax(0, 180px);
+    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 180px));
     align-items: start;
     gap: 20px clamp(20px, 4vw, 64px);
   }
@@ -59,6 +68,11 @@ const year = new Date().getFullYear();
   .brand img {
     width: 100%;
     height: auto;
+  }
+
+  .footer-brand p {
+    color: var(--color-secondary-text);
+    font-size: .875rem;
   }
 
   .footer-nav {
@@ -102,13 +116,14 @@ const year = new Date().getFullYear();
     font-size: .875rem;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
     .footer-content {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .footer-brand { grid-column: 1 / -1; }
+
     .brand {
-      grid-column: 1 / -1;
       width: min(100%, 154px);
     }
   }

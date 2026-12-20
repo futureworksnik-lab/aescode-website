@@ -1,0 +1,58 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { faqPath } from '../lib/site-links';
+---
+
+<EditorialLayout
+  title="FAQ | AesCode"
+  description="Find answers about AesCode Core, data decisions, Labs workshops and the Nexus MedTech hackathon."
+  currentPath={faqPath}
+  heading="Questions about local evidence"
+  intro="Learn what we’ve tested in Core and how to take part in Labs events."
+>
+  <div class="answers">
+    <section>
+      <h2>What does AesCode focus on?</h2>
+      <p>We’re building Core to help hospitals evaluate and monitor clinical AI, starting with radiology. Labs is our education and events program.</p>
+    </section>
+    <section>
+      <h2>Is AesCode Core available?</h2>
+      <p>Core is in development and unavailable for hospital use. We’ve tested early workflows locally with public data. <a class="text-link" href="/product">Read the assessment method</a>.</p>
+    </section>
+    <section>
+      <h2>What does a local assessment check?</h2>
+      <p>The first question is whether the expected results arrived. To assess accuracy, the hospital also needs a clinical reference for the patient group and tool version under review. <a class="text-link" href="/for-hospitals">See the hospital questions</a>.</p>
+    </section>
+    <section>
+      <h2>Who decides what data can be used?</h2>
+      <p>The hospital sets access and retains authority over procurement and care. <a class="text-link" href="/ai-ethics/">Read the AI ethics principles</a>.</p>
+    </section>
+    <section>
+      <h2>Where can I find workshops and hackathon details?</h2>
+      <p><a class="text-link" href="/labs#workshops">Read the Labs workshop record</a> and <a class="text-link" href="/hackathon#applications">check the Nexus format and registration</a>.</p>
+    </section>
+    <section>
+      <h2>How can I get in touch?</h2>
+      <p><a class="text-link" href="/contact">See the hospital and investor enquiry routes</a>.</p>
+    </section>
+  </div>
+</EditorialLayout>
+
+<style>
+  .answers { max-width: 47rem; }
+
+  .answers section {
+    border-top: 1px solid var(--color-divider);
+    padding-block: clamp(1.1rem, 2.4vw, 1.55rem);
+  }
+
+  h2 {
+    font-size: clamp(1.22rem, 2.9vw, 1.7rem);
+    letter-spacing: -.03em;
+  }
+
+  .answers p {
+    color: var(--color-secondary-text);
+    margin-top: .55rem;
+  }
+</style>

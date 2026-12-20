@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
-import { allowSiteIndexing, localLinks, otherProperties } from '../lib/site-links';
+import { allowSiteIndexing, cohort1Path, localLinks, otherProperties, supportLinks } from '../lib/site-links';
 
 export const GET: APIRoute = ({ site }) => {
-  const paths = allowSiteIndexing ? ['/', ...[...localLinks, ...otherProperties].map(({ href }) => href)] : [];
+  const paths = allowSiteIndexing ? ['/', ...[...localLinks, ...otherProperties, ...supportLinks].map(({ href }) => href), cohort1Path] : [];
   const urls = paths.map(path => `<url><loc>${new URL(path, site)}</loc></url>`).join('');
 
   return new Response(

@@ -7,23 +7,23 @@ const branches = [
   {
     id: 'hospital',
     title: 'Hospital enquiries',
-    description: 'Tell us which clinical AI tool or monitoring question you have in mind and what decision your team faces. Please leave out patient information.',
-    ...enquiry('hospital', 'Email AesCode'),
-    onward: { href: '/product', label: 'Read the product scope' },
+    description: "Describe the tool, its intended use and the decision your team faces. Keep patient records within your institution.",
+    ...enquiry("hospital", "Email the hospital enquiries team"),
+    onward: { href: "/product", label: "Read the assessment method" },
   },
   {
     id: 'investor',
     title: 'Investor enquiries',
-    description: 'Tell us which part of the business model, product plan or proposed first engagement you would like to discuss.',
-    ...enquiry('investor', 'Email AesCode'),
-    onward: { href: '/for-investors', label: 'Read the company brief' },
+    description: "Name the product or commercial assumption you want to explore.",
+    ...enquiry("investor", "Email AesCode about diligence"),
+    onward: { href: "/for-investors", label: "Read the investor briefing" },
   },
 ];
 ---
 
-<BaseLayout title="Contact AesCode" description="Choose the subject of your enquiry." currentPath="/contact">
-  <CompanyIntro heading="Contact AesCode" compact>
-    <p class="definition">Choose the subject of your enquiry.</p>
+<BaseLayout title="Enquiries about AesCode | AesCode" description="Start with the decision or assumption you want to discuss. Read the assessment method or find the route that matches your question." currentPath="/contact">
+  <CompanyIntro heading="Enquiries about AesCode" compact>
+    <p class="definition">Start with the decision or assumption you want to discuss.</p>
     <div class="intro-actions">
       {branches.map(({ id, title }) => <a class="text-link" href={`#${id}`}>{title}</a>)}
     </div>
@@ -33,17 +33,14 @@ const branches = [
     <div class="site-shell">
       <h2 id="enquiries-title">Enquiries</h2>
       <div class="contact-grid">
-        {branches.map(({ id, title, description, mailto, onward }) => (
+        {branches.map(({ id, title, description, mailto, label, onward }) => (
           <section id={id} class="contact-branch" aria-labelledby={`${id}-title`}>
             <h3 id={`${id}-title`}>{title}</h3>
             <p>{description}</p>
             {mailto ? (
-              <a class="text-link next-link" href={mailto}>Email AesCode</a>
+              <a class="text-link next-link" href={mailto}>{label}</a>
             ) : (
-              <>
-                <p class="availability">A public email address for these enquiries will be added here.</p>
-                <a class="text-link next-link" href={onward.href}>{onward.label}</a>
-              </>
+              <a class="text-link next-link" href={onward.href}>{onward.label}</a>
             )}
           </section>
         ))}
@@ -81,12 +78,6 @@ const branches = [
     margin-top: 0.75rem;
     line-height: 1.55;
     font-size: clamp(1rem, 1.38vw, 1.17rem);
-  }
-
-  .contact-branch .availability {
-    margin-top: 1rem;
-    color: var(--color-secondary-text);
-    font-size: 1rem;
   }
 
   .contact-branch:target h3 {

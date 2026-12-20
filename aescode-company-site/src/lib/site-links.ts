@@ -10,7 +10,17 @@ export const localLinks = [
   { label: 'Contact', href: '/contact' },
 ];
 
+export const ethicsPath = '/ai-ethics/';
+export const faqPath = '/faq/';
+export const teamPath = '/meet-the-team/';
+export const supportLinks = [
+  { label: 'AI Ethics', href: ethicsPath },
+  { label: 'FAQ', href: faqPath },
+  { label: 'Meet the Team', href: teamPath },
+];
+
 export const hackathonPath = '/hackathon';
+export const cohort1Path = '/cohort1/';
 export const labsPath = '/labs';
 export const otherProperties = [
   { label: 'Labs', href: labsPath },

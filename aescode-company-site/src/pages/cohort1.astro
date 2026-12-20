@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { challenges, cohort1 } from '../content/cohort1';
+import { cohort1Path, hackathonPath } from '../lib/site-links';
+
+const title = 'Cohort 1 | AesCode MedTech Hackathon';
+const description = 'The April 2026 Cohort 1 record from Nexus 3.0 in Pune, with twenty finalist teams and five clinical challenges.';
+---
+
+<BaseLayout
+  {title}
+  {description}
+  currentPath={cohort1Path}
+>
+  <section class="opening" id="hero" aria-labelledby="cohort-title">
+    <div class="site-shell opening-grid">
+      <div class="opening-copy">
+        <img class="braille" src="/assets/brand/aescode-braille.png" alt="" width="1409" height="211" />
+        <a class="text-link back" href={`${hackathonPath}#previous-edition`}>Back to the hackathon</a>
+        <h1 id="cohort-title">The projects from Cohort 1</h1>
+        <p class="date"><time datetime={cohort1.finalDateTime}>{cohort1.finalMonth}</time> · {cohort1.venue}, {cohort1.city}</p>
+      </div>
+      <div class="recap" id="outcomes">
+          <p>{cohort1.outcomes}</p>
+          <p id="mentors">{cohort1.credit}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="topics" id="problems" aria-labelledby="topics-title">
+    <div class="site-shell topic-grid" id="archive">
+      <h2 id="topics-title">The five challenges</h2>
+      <ul class="challenge-list" role="list">
+        {challenges.map(({ name, summary }) => (
+          <li>
+            <h3>{name}</h3>
+            <p>{summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="thanks" id="special-thanks" aria-labelledby="thanks-title">
+    <div class="site-shell topic-grid">
+      <h2 id="thanks-title">Special Thanks</h2>
+      <p id="judges">Thank you to Bharati Vidyapeeth Medical College for hosting Cohort 1 in Pune and to the mentors, judges and volunteers who helped the teams present their work.</p>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .opening {
+    background: #101b19 repeating-linear-gradient(90deg, transparent 0 59px, #b2dacc0d 59px 60px);
+    color: #f3f8f1;
+  }
+
+  .opening-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.4rem, 4.25vw, 3.75rem);
+    align-items: center;
+    padding-block: clamp(2.6rem, 6vw, 6rem);
+  }
+
+  .braille {
+    width: clamp(6rem, 9vw, 8rem);
+    height: auto;
+    margin-bottom: .85rem;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #b2e5d4;
+    font-size: .9rem;
+    font-weight: 650;
+  }
+
+  .back:hover { color: white; }
+  .back:focus-visible { outline-color: #b2e5d4; }
+
+  h1 {
+    margin-block: .35rem .85rem;
+    font-size: clamp(3rem, 7.5vw, 7rem);
+    font-weight: 700;
+    line-height: .92;
+    letter-spacing: -.052em;
+    overflow-wrap: anywhere;
+  }
+
+  .date {
+    color: #b2e5d4;
+    font-size: .95rem;
+    font-weight: 680;
+  }
+
+  .recap {
+    max-width: 48ch;
+    margin-top: .9rem;
+    color: #e9f5ef;
+    font-size: clamp(1rem, 1.5vw, 1.16rem);
+  }
+
+  .recap p { display: inline; }
+  .recap p + p::before { content: ' '; }
+
+  .thanks,
+  .topics { padding-block: clamp(2.1rem, 5vw, 4.5rem); }
+
+  .thanks {
+    background: var(--color-paper-secondary);
+    border-block: 1px solid var(--color-divider);
+  }
+
+  .thanks p {
+    color: var(--color-secondary-text);
+    max-width: 49ch;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
+    align-items: start;
+    gap: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .thanks h2,
+  .topics h2 {
+    font-size: clamp(1.9rem, 3.6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -.045em;
+  }
+
+  .challenge-list { border-bottom: 1px solid var(--color-divider); }
+
+  .challenge-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+    gap: .45rem 1rem;
+    border-top: 1px solid var(--color-divider);
+    padding-block: .7rem;
+  }
+
+  .challenge-list h3 { font-weight: 700; }
+  .challenge-list p { color: var(--color-secondary-text); }
+
+  @media (max-width: 760px) {
+    .opening-grid, .topic-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 420px) {
+    .challenge-list li { grid-template-columns: 1fr; gap: .1rem; }
+  }
+</style>

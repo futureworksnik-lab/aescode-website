@@ -15,6 +15,8 @@ interface Props {
 const { title, description, currentPath, socialImagePath = '/assets/brand/company-social.jpg', socialImageAlt } = Astro.props;
 const canonicalURL = currentPath === '/404' ? undefined : new URL(currentPath, Astro.site);
 const socialImage = new URL(socialImagePath, Astro.site);
+const imageDescription = socialImageAlt ?? (socialImagePath === '/assets/brand/company-social.jpg'
+  ? 'AesCode wordmark and teal-accented clinical AI artwork.' : undefined);
 const allowIndexing = Boolean(canonicalURL) && allowSiteIndexing;
 ---
 
@@ -34,8 +36,9 @@ const allowIndexing = Boolean(canonicalURL) && allowSiteIndexing;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImage} />
-    {socialImageAlt && <meta property="og:image:alt" content={socialImageAlt} />}
+    {imageDescription && <meta property="og:image:alt" content={imageDescription} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>

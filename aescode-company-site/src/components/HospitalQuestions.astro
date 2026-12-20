@@ -1,24 +1,24 @@
 ---
 const questions = [
   {
-    prompt: 'What if our equipment changes?',
-    answer: 'New equipment could change the inputs. Compare results before and after where outcomes are available.',
+    "prompt": "What if the study patients are different?",
+    "answer": "Core’s design shows which outcomes are available for the patient group the hospital wants to assess."
   },
   {
-    prompt: 'Does the evidence reflect our patients?',
-    answer: 'Studies may include different patients. A local review would check performance for the intended group.',
-    annotated: true,
+    "prompt": "Does the scanner matter?",
+    "answer": "Equipment and workflow help define the setting a finding applies to. Core’s method includes both.",
+    "annotated": true
   },
   {
-    prompt: 'What should we check after a software update?',
-    answer: 'Record the version and compare it with the local baseline. Investigate changes using available outcomes.',
-  },
+    "prompt": "What if the software version changes?",
+    "answer": "Core’s method ties findings to the version assessed. That gives the hospital a basis for asking which findings still apply."
+  }
 ];
 ---
 
 <section id="hospital-questions" class="hospital" aria-labelledby="hospital-heading">
   <div class="site-shell hospital-grid">
-    <h2 id="hospital-heading">What would your hospital need to know?</h2>
+    <h2 id="hospital-heading">Where the study and your hospital differ</h2>
     <div class="questions">
       {questions.map(({ prompt, answer, annotated }) => (
         <details>

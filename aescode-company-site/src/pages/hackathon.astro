@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { hackathonPath } from '../lib/site-links';
+import { cohort1Path, hackathonPath } from '../lib/site-links';
+import { cohort1 } from '../content/cohort1';
 import { event } from '../content/hackathon/event';
 import { organizerEmail, partnerEmail, registration } from '../content/hackathon/registration';
 
-const title = `${event.name} | ${event.month} MedTech Hackathon`;
-const description = 'AesCode X Nexus starts online and ends with a continuous 24-hour MedTech final in Pune. Explore the format, planned rewards and previous edition.';
+const title = `${event.name} | MedTech hackathon in Pune`;
+const description = 'AesCode X Nexus starts with online screening. Selected finalists meet in Pune for a 24-hour MedTech build.';
 ---
 
 <BaseLayout
@@ -22,13 +23,15 @@ const description = 'AesCode X Nexus starts online and ends with a continuous 24
           <img class="signature" src="/assets/brand/aescode-braille.png" alt="" width="1409" height="211" />
           <p class="event-date"><time datetime={event.dateTime}>{event.month}</time> · {event.city}</p>
           <h1 id="event-title">AesCode <strong>X</strong><br /> Nexus</h1>
-          <p class="event-venue">{event.venue}</p>
+          <p class="event-venue">{event.venue}, {event.city}</p>
           <p class="event-overview">{event.overview}</p>
           <div class="hero-actions">
             {registration.state === 'open'
               ? <a class="primary-action" href={registration.form}>Apply on Google Forms</a>
               : <a class="primary-action" href="#format">See the format</a>}
-            <a class="event-link" href="#partners">Partner with the hackathon</a>
+            {partnerEmail
+              ? <a class="event-link" href="#partners">Contribute to the hackathon</a>
+              : <a class="event-link" href="#previous-edition">View the previous edition</a>}
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -41,7 +44,7 @@ const description = 'AesCode X Nexus starts online and ends with a continuous 24
 
     <section class="format dark-surface" id="format" aria-labelledby="format-title">
       <div class="shell format-layout">
-        <h2 id="format-title" tabindex="-1">How the hackathon works</h2>
+        <h2 id="format-title" tabindex="-1">From online screening to the final</h2>
         <ol class="rounds">
           {event.rounds.map(round => (
             <li>
@@ -53,16 +56,14 @@ const description = 'AesCode X Nexus starts online and ends with a continuous 24
       </div>
     </section>
 
-    <section class="editorial archive" id="previous-edition" aria-labelledby="archive-title">
-      <div class="shell columns">
-        <div>
-          <p class="record-date"><time datetime={event.archive.year}>{event.archive.year}</time> · Nexus 3.0, Pune</p>
-          <h2 id="archive-title" tabindex="-1">What teams built at Cohort 1</h2>
+    <section class="archive dark-surface" id="previous-edition" aria-labelledby="archive-title">
+      <div class="shell archive-inner">
+        <div class="archive-copy">
+          <p class="record-date"><time datetime={cohort1.year}>{cohort1.year}</time> · {cohort1.conference}, {cohort1.city}</p>
+          <h2 id="archive-title" tabindex="-1">What earlier finalists explored</h2>
+          <p class="archive-summary">At {cohort1.conference} in {cohort1.finalMonth}, twenty finalist teams presented work across five challenge areas. {cohort1.credit}</p>
         </div>
-        <div>
-          <p>{event.archive.body}</p>
-          <a class="event-link" href={event.archive.url}>Explore the Cohort 1 archive</a>
-        </div>
+        <a class="event-link archive-link" href={cohort1Path}>Read the Cohort 1 archive</a>
       </div>
     </section>
 
@@ -82,14 +83,12 @@ const description = 'AesCode X Nexus starts online and ends with a continuous 24
               <div class="entry-actions">
                 <a class="primary-action" href={registration.form}>Apply on Google Forms</a>
                 <a class="event-link" href={registration.details.rules?.href}>Read the full rules</a>
-                <a class="event-link" href="#contact">Contact the organizers</a>
+                <a class="event-link" href="#contact">Contact the organizing team</a>
               </div>
             </>
           )}
-          <div class="rewards">
-            <h3>Planned rewards</h3>
-            <p>{event.rewards}</p>
-          </div>
+          {registration.state === 'closed' && <a class="event-link" href={cohort1Path}>Read the Cohort 1 archive</a>}
+          {['announcement', 'paused'].includes(registration.state) && <a class="event-link" href="#format">See the format</a>}
         </div>
       </div>
     </section>
@@ -98,23 +97,26 @@ const description = 'AesCode X Nexus starts online and ends with a continuous 24
       <div class="shell columns">
         <h2 id="partners-title" tabindex="-1">Contribute to the hackathon</h2>
         <div>
-          <p>We welcome enquiries from clinicians with a challenge to propose, technical mentors and organizations interested in supporting teams.</p>
           {partnerEmail
-            ? <a class="event-link" href={`mailto:${partnerEmail}?subject=Hackathon%20partner%20enquiry`}>Send a partner enquiry</a>
-            : <p class="availability">Partner enquiry details will appear here.</p>}
+            ? (
+              <>
+                <p>Tell us about a clinical challenge, mentoring or support you can offer.</p>
+                <a class="event-link" href={`mailto:${partnerEmail}?subject=Hackathon%20partner%20enquiry`}>Email the partnerships team</a>
+              </>
+            ) : <a class="event-link" href="#previous-edition">View the previous edition</a>}
         </div>
       </div>
     </section>
 
     <section class="editorial" id="contact" aria-labelledby="contact-title">
       <div class="shell columns">
-        <h2 id="contact-title" tabindex="-1">Contact the organizers</h2>
+        <h2 id="contact-title" tabindex="-1">{organizerEmail ? "Contact the organizers" : "Event format"}</h2>
         {organizerEmail ? (
           <div>
-            <p>For event questions, <a class="event-link" href={`mailto:${organizerEmail}?subject=AesCode%20X%20Nexus%20enquiry`}>email the organizing team</a>.</p>
+            <p><a class="event-link" href={`mailto:${organizerEmail}?subject=AesCode%20X%20Nexus%20enquiry`}>Email the organizing team</a></p>
             <p>{organizerEmail}</p>
           </div>
-        ) : <p class="availability">Organizer contact details will appear here.</p>}
+        ) : <a class="event-link" href="#format">See the format</a>}
       </div>
     </section>
   </div>
@@ -240,19 +242,51 @@ const description = 'AesCode X Nexus starts online and ends with a continuous 24
   }
   .editorial h2 { font-weight: 700; font-size: clamp(2.1rem, 4.45vw, 4rem); line-height: .98; letter-spacing: -.055em; max-width: 15ch; }
   .editorial p { max-width: 57ch; font-size: clamp(1rem, 1.5vw, 1.17rem); }
-  .archive .record-date {
-    color: var(--teal);
-    font: 700 .76rem/1.35 ui-monospace, monospace;
-    text-transform: uppercase;
-    letter-spacing: .065em;
-    margin-bottom: .7rem;
+  .archive {
+    background: #19332e;
+    border-top: 1px solid var(--night-rule);
   }
-  .archive .event-link { margin-top: .25rem; }
+
+  .archive-inner {
+    display: grid;
+    gap: 1.125rem;
+    padding-block: clamp(2.4rem, 5.25vw, 4.65rem);
+  }
+
+  .archive-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: .35rem clamp(1rem, 4vw, 4rem);
+    align-items: end;
+  }
+
+  .record-date {
+    grid-column: 1 / -1;
+    color: var(--mint);
+    font-size: .9rem;
+    font-weight: 650;
+  }
+
+  .archive h2 {
+    max-width: 16ch;
+    font-size: clamp(2.15rem, 4.45vw, 4rem);
+    font-weight: 700;
+    line-height: .99;
+    letter-spacing: -.048em;
+  }
+
+  .archive-summary {
+    max-width: 49ch;
+    color: #e9f5ef;
+    font-size: clamp(1rem, 1.5vw, 1.17rem);
+  }
+
+  .archive .archive-link {
+    color: var(--mint);
+    font-weight: 700;
+  }
   .applications { background: var(--paper-soft); }
-  .rewards { border-top: 1px solid #aebfb2; margin-top: 1.2rem; padding-top: .9rem; }
-  .rewards h3 { font-weight: 700; color: var(--teal); font-size: 1.05rem; margin-bottom: .2rem; }
-  .availability { margin-top: .6rem; color: var(--muted); }
-  #contact .availability { margin-top: 0; }
+
   .entry-details { margin-top: 1rem; }
   .entry-details div { border-top: 1px solid var(--rule); padding-block: .65rem; }
   .entry-details dt { font-weight: 700; }
@@ -271,6 +305,7 @@ const description = 'AesCode X Nexus starts online and ends with a continuous 24
     .rounds li { padding-inline-start: .7rem; }
     .rounds p { font-size: .95rem; }
     .columns { gap: 1rem; }
+    .archive-copy { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .primary-action { transition: none; }

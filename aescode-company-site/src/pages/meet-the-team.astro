@@ -1,0 +1,111 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { teamPath } from '../lib/site-links';
+
+const name = 'Nikhil “Nick” Gour';
+const role = 'Founder';
+const linkedin = 'https://www.linkedin.com/in/nikhil-gour-aescode';
+const portrait = '/assets/team/nikhil-gour.webp';
+const portraitAlt = `Portrait of ${name}`;
+const bio = [
+  "Nikhil “Nick” Gour founded AesCode and leads the design of its clinical AI assessment method. His work starts with the version a hospital is considering and who the evidence represents. The next question is what the hospital uses as a clinical reference.",
+  "On 25 October 2026, he delivered the Clinical AI Decision Lab in Kerala in collaboration with the Medical Students’ Association of India. He brings the same focus on evidence to AesCode Labs."
+];
+const profileUrl = new URL(teamPath, Astro.site);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': profileUrl.href,
+  url: profileUrl.href,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': new URL('#nikhil-gour', profileUrl).href,
+    name,
+    alternateName: 'Nick Gour',
+    jobTitle: role,
+    description: bio.join(' '),
+    url: profileUrl.href,
+    image: new URL(portrait, Astro.site).href,
+    worksFor: {
+      '@type': 'Organization',
+      name: 'AesCode',
+      url: new URL('/', Astro.site).href,
+    },
+    sameAs: [linkedin],
+  },
+};
+---
+
+<EditorialLayout
+  title="Nikhil “Nick” Gour | Founder of AesCode"
+  description="Nikhil “Nick” Gour leads clinical AI assessment design at AesCode. He delivered the Clinical AI Decision Lab in Kerala."
+  currentPath={teamPath}
+  heading="Meet the Team"
+  socialImagePath={portrait}
+  socialImageAlt={portraitAlt}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="profile" aria-labelledby="nikhil-gour">
+    <img src={portrait} alt={portraitAlt} width="640" height="960" />
+    <div>
+      <h2 id="nikhil-gour">{name}</h2>
+      <p class="role">{role}</p>
+      {bio.map(paragraph => <p class="bio">{paragraph}</p>)}
+      <ul class="profile-links" aria-label="Founder profiles" role="list">
+        <li><a href={linkedin} class="text-link">LinkedIn</a></li>
+        <li><a href="/labs#workshops" class="text-link">Read the Clinical AI Decision Lab record</a></li>
+      </ul>
+    </div>
+  </section>
+</EditorialLayout>
+
+<style>
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 28rem);
+    align-items: center;
+    gap: clamp(1.25rem, 5.5vw, 4rem);
+    border-top: 1px solid var(--color-divider);
+    padding-top: clamp(1.3rem, 4vw, 2.75rem);
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center top;
+    background: var(--color-paper-secondary);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4.6vw, 3.25rem);
+    letter-spacing: -.04em;
+  }
+
+  .role {
+    margin-top: .45rem;
+    color: var(--color-teal-editorial);
+    font-weight: 650;
+  }
+
+  .bio { margin-top: .9rem; color: var(--color-secondary-text); }
+
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.35rem;
+    align-items: center;
+    margin-top: .65rem;
+  }
+
+  .profile-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (max-width: 560px) {
+    .profile { grid-template-columns: 1fr; }
+    img { width: min(58vw, 13rem); }
+  }
+</style>

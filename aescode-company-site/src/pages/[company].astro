@@ -16,31 +16,36 @@ export function getStaticPaths() {
 const slug = Astro.params.company as Slug;
 const { copy } = Astro.props;
 const path = '/' + slug;
-const hospital = enquiry('hospital', slug === 'product' ? 'Discuss the planned product' : 'Discuss a hospital question');
+const hospital = enquiry('hospital', 'Discuss a future assessment');
 const investor = enquiry('investor', 'Ask a diligence question');
 const presentation = {
   product: {
-    accent: 'your hospital uses',
-    intro: { href: '/for-hospitals', label: 'Consider a hospital use case' },
-    end: [hospital],
+    accent: 'your hospital',
+    intro: { href: '#section-1', label: 'See what an assessment checks' },
+    end: [{ href: '/for-hospitals', label: 'See the hospital assessment questions' }],
   },
   'for-hospitals': {
-    accent: 'at your hospital?',
-    intro: hospital,
-    end: [{ href: '/contact#hospital', label: 'Contact AesCode' }, { href: '/product', label: 'See the planned monitoring workflow' }],
+    accent: 'leaves open',
+    intro: { href: '/product', label: 'See what an assessment checks' },
+    end: [
+      { href: '/ai-ethics/', label: 'Read the assessment principles' },
+      ...(hospital.mailto ? [hospital] : []),
+    ],
   },
   'for-investors': {
-    accent: 'AesCode Core',
-    intro: investor,
-    end: [{ href: '/product', label: 'Read the product scope' }, enquiry('investor', 'Contact AesCode about diligence')],
+    accent: 'AesCode',
+    intro: { href: '/product', label: 'Explore AesCode Core' },
+    end: [
+      { href: '/labs#workshops', label: 'Read the workshop record' },
+      ...(investor.mailto ? [investor] : []),
+    ],
   },
 }[slug];
 ---
 
-<BaseLayout title={copy.title} description={copy.definition} currentPath={path}>
+<BaseLayout title={copy.title} description={copy.description} currentPath={path}>
   <CompanyIntro heading={copy.heading} accent={presentation.accent}>
     <p class="definition">{copy.definition}</p>
-    <p class="stage">{copy.stage}</p>
     <div class="intro-actions">
       <a class="text-link" href={presentation.intro.href}>{presentation.intro.label}</a>
     </div>
@@ -52,18 +57,21 @@ const presentation = {
         <div class="site-shell row-grid">
           <h2 id={`section-${index + 1}`}>{section.label}</h2>
           <div class="row-body">
-            {section.blocks.map(block =>
-              'text' in block ? <p>{block.text}</p>
-              : 'bullets' in block ? (
-                <ul class="role-list" role="list">{block.bullets.map(item => <li>{item}</li>)}</ul>
-              ) : (
-                <ol class="milestones">{block.steps.map(item => <li>{item}</li>)}</ol>
-              )
-            )}
+            {section.blocks.map(block => (
+              <p>
+                {block.text}
+                {'links' in block && block.links.map(({ label, href }, index) => (
+                  <>{index === 0 ? ' ' : ' · '}<a class="text-link" href={href}>{label}</a></>
+                ))}
+              </p>
+            ))}
             {slug === 'product' && index === 0 && (
               <div class="report-note">
                 <img src="/assets/home/bracket.webp" alt="" width="14" height="35" />
-                <a class="text-link" href={sampleReport}>View an illustrative verification report (PDF)</a>
+                <div>
+                  <a class="text-link" href={sampleReport}>Open the illustrative assessment report (PDF)</a>
+                  <p>This example describes a fictional review after a software update.</p>
+                </div>
               </div>
             )}
             {index === copy.sections.length - 1 && (
@@ -110,36 +118,6 @@ const presentation = {
 
   .row-body p + p {
     margin-top: 0.9rem;
-  }
-
-  .role-list li + li,
-  .milestones li + li {
-    border-top: 1px solid var(--color-divider);
-  }
-
-  .role-list li,
-  .milestones li {
-    padding-block: 0.65rem;
-  }
-
-  .role-list li:first-child,
-  .milestones li:first-child {
-    padding-top: 0;
-  }
-
-  .milestones {
-    margin-inline-start: 1.45em;
-    list-style: decimal;
-  }
-
-  .milestones li {
-    padding-inline-start: 0.35em;
-  }
-
-  .milestones li::marker {
-    color: var(--color-teal-editorial);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
   }
 
   .report-note {

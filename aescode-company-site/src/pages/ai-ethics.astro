@@ -1,0 +1,113 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { ethicsPath } from '../lib/site-links';
+
+const principles = [
+  {
+    "title": "Start at the hospital",
+    "body": "An external study is evidence from its own setting. List the patients, tools and conditions to which the local question applies."
+  },
+  {
+    "title": "Check what an average hides",
+    "body": "Report the population and missing outcomes. Explain where a group is too small for a reliable comparison."
+  },
+  {
+    "title": "Check the version",
+    "body": "When the tool or how it is used changes, check which assumptions still hold."
+  },
+  {
+    "title": "Name the decision owner",
+    "body": "The hospital decides who has access and what action to take. The assessment method is read-only by design."
+  }
+];
+
+const references = [
+  {
+    "authors": "Zech et al., PLOS Medicine, 2018.",
+    "title": "Read the study",
+    "href": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002683",
+    "note": "Performance differed across hospitals in a study of chest X-ray models for pneumonia."
+  },
+  {
+    "authors": "Obermeyer et al., Science, 2019.",
+    "title": "Read the paper (PDF)",
+    "href": "https://www.law.berkeley.edu/wp-content/uploads/archive/2025/09/Obermeyer-Science-Dissecting-Racial-Bias-in-Algorithm-used-to-manage-the-health-of-populations.pdf",
+    "note": "Using health spending as a proxy for need disadvantaged Black patients in one US population health algorithm."
+  },
+  {
+    "authors": "Wong et al., JAMA Internal Medicine, 2021.",
+    "title": "Read the evaluation",
+    "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8218233/",
+    "note": "An external study found limited discrimination for a sepsis prediction model at one health system."
+  }
+];
+---
+
+<EditorialLayout
+  title="AI Ethics | AesCode"
+  description="AesCode’s principles for local evidence, data access and the limits of clinical AI evaluation, with three research references."
+  currentPath={ethicsPath}
+  heading="AI Ethics"
+  intro="A result has a setting, a patient group and a tool version. Record all three before using it to inform a decision."
+>
+  <div class="principles">
+    {principles.map(({ title, body }) => (
+      <section class="principle">
+        <h2>{title}</h2>
+        <p>{body}</p>
+      </section>
+    ))}
+  </div>
+  <section class="research" aria-labelledby="research-title">
+    <h2 id="research-title">Research behind the principles</h2>
+    <ul role="list">
+      {references.map(({ authors, title, href, note }) => (
+        <li>
+          <p class="authors">{authors}</p>
+          <h3><a class="text-link" href={href} aria-label={`${title} by ${authors}`}>{title}</a></h3>
+          <p>{note}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</EditorialLayout>
+
+<style>
+  .principle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    gap: .65rem clamp(1.25rem, 4vw, 3.5rem);
+    align-items: start;
+    border-top: 1px solid var(--color-divider);
+    padding-block: 1.15rem;
+  }
+
+  .principle h2,
+  .research h2 {
+    font-size: clamp(1.32rem, 2.6vw, 2.15rem);
+    letter-spacing: -.035em;
+  }
+
+  .principle p, li p { color: var(--color-secondary-text); }
+
+  .research {
+    margin-top: clamp(2rem, 5vw, 4rem);
+    padding: clamp(1.2rem, 4vw, 2.5rem);
+    background: var(--color-paper-secondary);
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .research li + li {
+    border-top: 1px solid var(--color-divider);
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+
+  .research ul { margin-top: 1rem; }
+  .research h3 { font-weight: 640; margin-block: .22rem; }
+  .authors { font-size: .875rem; }
+
+  @media (max-width: 640px) {
+    .principle { grid-template-columns: 1fr; }
+  }
+</style>

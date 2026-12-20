@@ -1,120 +1,149 @@
 {
   "product": {
-    "title": "Planned monitoring product — AesCode",
-    "heading": "Monitor the models your hospital uses",
-    "definition": "AesCode Core is a planned read-only system for assessing clinical AI at a hospital and following its performance over time.",
-    "stage": "The specification covers local assessment and continuous monitoring. Implementation and deployment are still ahead.",
+    "title": "Evaluating radiology AI at your hospital | AesCode Core",
+    "description": "AesCode Core is in development for local evaluation and ongoing monitoring of radiology AI. See what we’ve tested and what remains open.",
+    "heading": "Evaluating radiology AI at your hospital",
+    "definition": "We’re building AesCode Core to help hospitals evaluate radiology AI before adoption and keep checking it as software, equipment and patient populations change.",
     "sections": [
       {
-        "label": "Before purchase",
+        "label": "Where Core stands",
         "blocks": [
           {
-            "text": "The hospital would choose one tool, version, patient group and intended use. A reviewer would compare its outputs with an agreed clinical reference and document which cases had usable outcomes. The committee would receive the findings, uncertainty and outstanding questions for its purchasing decision."
+            "text": "We’ve tested an early version locally using a public dataset of chest X-ray AI scores. We also tested how Core handles interruptions by replaying recorded outputs."
+          },
+          {
+            "text": "Core remains in development. It has yet to undergo clinical validation or hospital deployment."
           }
         ]
       },
       {
-        "label": "After adoption",
+        "label": "What the data can tell you",
         "blocks": [
           {
-            "text": "The planned system would follow each monitored tool and version. It would check for changes in outputs, performance across groups and processing delays. Each report would show the period covered, when data last arrived and which outcomes were still missing. A shift in scores would prompt investigation. Establishing its cause would require further evidence."
+            "text": "AI scores alone can show how often a tool returns a high score. To check for missing results, a team also needs the list of eligible exams. To assess accuracy, it needs a clinical reference for those exams."
           }
         ]
       },
       {
-        "label": "When a change needs investigation",
+        "label": "After a software update",
         "blocks": [
           {
-            "text": "A designated owner would receive and acknowledge a notification. AesCode staff would work alongside the hospital’s clinical and IT teams to investigate. Clinical leaders would review performance, IT would review feed health, and governance staff would receive a signed record of the finding and follow-up. The hospital would decide what action to take."
+            "text": "Suppose fewer exams receive a high score. Did the software change, did the mix of patients change, or are results missing? We’re designing monitoring around questions like these."
           }
         ]
       },
       {
-        "label": "What comes first",
+        "label": "A report for each team",
         "blocks": [
           {
-            "text": "The proposed first assessment uses an approved batch of past records. Automated feeds, continuous checks and recurring signed reports belong to later stages. The design leaves care decisions and changes to clinical systems with the hospital."
+            "text": "Our planned review gives imaging IT a record of missing results and the radiology lead a summary of what the evidence supports. The committee can then decide what needs investigation."
           }
         ]
       }
     ]
   },
   "for-hospitals": {
-    "title": "For hospital teams — AesCode",
-    "heading": "What would you need to know about an AI tool at your hospital?",
-    "definition": "A clinical lead, IT owner and procurement committee may each need different evidence about the same tool.",
-    "stage": "AesCode is defining the first assessment. The first hospital, specialty and vendor tool are still open.",
+    "title": "Bring the decision your vendor study leaves open | AesCode",
+    "description": "A study elsewhere can help your committee frame a question. Start with what your team still needs to know about its patients or workflow. See the clinical and data questions an assessment starts with.",
+    "heading": "Bring the decision your vendor study leaves open",
+    "definition": "A study elsewhere can help your committee frame a question. Start with what your team still needs to know about its patients or workflow.",
     "sections": [
       {
-        "label": "Begin with one decision",
+        "label": "Name the unanswered question",
         "blocks": [
           {
-            "text": "For a tool under consideration, name the decision your committee faces, the version being considered and the patients it is intended to serve. For a tool already in use, describe the change your team would want to investigate."
+            "text": "A purchase decision and a change after adoption are different questions. Name the tool version, the intended patient group and the decision your team faces."
           }
         ]
       },
       {
-        "label": "What a scoped assessment would cover",
+        "label": "Start with the records available",
         "blocks": [
           {
-            "bullets": [
-              "The clinical lead would agree on a reference and how to interpret missing or delayed outcomes.",
-              "The data owner would define permitted access, available fields, storage location and the period covered.",
-              "The committee would receive a short report setting out findings, limitations and a question for its next review."
-            ]
+            "text": "Ask imaging IT which exams should have received a result and which results arrived. Ask the radiology lead what clinical evidence is available to check those results. Agree on what to review again after the next software update."
           }
         ]
       },
       {
-        "label": "What to bring to a first conversation",
+        "label": "What to bring",
         "blocks": [
           {
-            "text": "A short description of the tool, intended use and decision is enough. Keep patient information and clinical records within your institution."
+            "text": "A tool name, version and decision are enough to frame the discussion. Keep patient information within your institution."
           }
         ]
       }
     ]
   },
   "for-investors": {
-    "title": "For investors — AesCode",
-    "heading": "The company behind AesCode Core",
-    "definition": "AesCode’s commercial thesis is that hospitals may pay for local evidence before buying a clinical AI tool and for ongoing help investigating changes after adoption.",
-    "stage": "The founder has defined the product scope. Core is unbuilt, and a first pilot has yet to be secured.",
+    "title": "The hospital decision behind AesCode | For Investors",
+    "description": "AesCode is developing software for local evaluation and ongoing monitoring of radiology AI. Review the work completed and the next engineering milestone.",
+    "heading": "The hospital decision behind AesCode",
+    "definition": "We’re starting with radiology, where a hospital’s decision about an AI tool can come up again with each software update.",
     "sections": [
       {
-        "label": "Proposed business model",
+        "label": "The study and the decision",
         "blocks": [
           {
-            "text": "An initial fee would cover assessment and setup. Recurring fees would cover monitoring and investigation support. Pricing, buyer, contract terms and delivery costs remain open."
+            "text": "A committee can have a vendor study on the table and still face a decision about a different version or patient group. That gap is why AesCode focuses on local evidence."
           }
         ]
       },
       {
-        "label": "What exists today",
+        "label": "Why now",
         "blocks": [
           {
-            "text": "Nikhil Gour has set the direction for local assessment, read-only monitoring and hands-on delivery alongside hospital teams. Current work centres on product specification and recruitment preparation. AesCode Labs runs the education and event work."
-          }
-        ]
-      },
-      {
-        "label": "What would establish progress?",
-        "blocks": [
+            "text": "The FDA’s August 2025 guidance recommends that manufacturers describe intended changes and how they assess them in relevant submissions for AI-enabled device software.",
+            "links": [
+              {
+                "label": "FDA guidance",
+                "href": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial-intelligence"
+              }
+            ]
+          },
           {
-            "steps": [
-              "Select a hospital, decision owner, clinical question and tool version.",
-              "Agree on permissions, a clinical reference, staffing and a budget.",
-              "Complete a first assessment and document how the hospital uses the findings.",
-              "Establish whether repeated reviews help the hospital and what it costs to deliver them."
+            "text": "India’s Central Drugs Standard Control Organisation published guidance on medical-device software under the Medical Devices Rules, 2017, in July 2026.",
+            "links": [
+              {
+                "label": "CDSCO guidance (PDF)",
+                "href": "https://www.cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/Guidance-document-on-Medical-Device-Software-under-MDR-2017.pdf"
+              }
+            ]
+          },
+          {
+            "text": "The research shows where a headline result can mislead. Studies have documented differences across hospital datasets, bias from a spending proxy and missed sepsis cases at a particular alert threshold.",
+            "links": [
+              {
+                "label": "Zech et al.",
+                "href": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002683"
+              },
+              {
+                "label": "Obermeyer et al. (PDF)",
+                "href": "https://www.law.berkeley.edu/wp-content/uploads/archive/2025/09/Obermeyer-Science-Dissecting-Racial-Bias-in-Algorithm-used-to-manage-the-health-of-populations.pdf"
+              },
+              {
+                "label": "Wong et al.",
+                "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8218233/"
+              }
             ]
           }
         ]
       },
       {
-        "label": "How to evaluate the thesis",
+        "label": "Work completed",
         "blocks": [
           {
-            "text": "The model depends on access to suitable local outcomes, hospital willingness to pay and the cost of qualified clinical review. Labs activity gives the company experience convening people around clinical AI. Commercial demand will need its own evidence from hospital decisions."
+            "text": "We tested Core’s evaluation workflow locally on a public export of AI scores. Local tests also covered replay, feedback on findings and reports for different roles. Hospital deployment and clinical validation remain ahead."
+          },
+          {
+            "text": "AesCode Labs delivered the Clinical AI Decision Lab in Kerala. AesCode’s first MedTech cohort concluded at Nexus 3.0."
+          }
+        ]
+      },
+      {
+        "label": "The next milestone",
+        "blocks": [
+          {
+            "text": "Our next goal is to test monitoring on a source that records when results arrive and how they change. That requires permission to use a dataset with dated outputs and revisions."
           }
         ]
       }
